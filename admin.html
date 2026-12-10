@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"></head>
+<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="math-lab.css?v=19"></head>
 <body>
 <button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button>
 <div class="wrap">
@@ -101,6 +101,7 @@ let mountCardTilt=()=>{},mountButtonRipples=()=>{},mountHeroSparkle=()=>{};try{c
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 import {getFirestore,collection,doc,setDoc,addDoc,getDocs,getDoc,query,where,onSnapshot,updateDoc,deleteDoc,serverTimestamp,runTransaction,writeBatch} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+import {initTeacherLabs} from "./lab-manager.js";
 import {firebaseConfig,TEACHER_EMAIL} from "./config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let adminInvites=[],adminSubjects=[],adminTests=[],adminTestsLoaded=false;
@@ -228,7 +229,7 @@ $("logout").onclick=async()=>{
 onAuthStateChanged(auth,u=>{
  const ok=!!u&&(u.email||"").toLowerCase()===TEACHER_EMAIL.toLowerCase();
  $("loginCard").classList.toggle("hidden",ok);$("app").classList.toggle("hidden",!ok);
- if(ok){loadAll().catch(console.error);listenAttempts();}
+ if(ok){loadAll().then(()=>initTeacherLabs(db,availableClasses)).catch(console.error);listenAttempts();}else{document.getElementById("mathLabManager")?.remove();}
 });
 
 const ADMIN_MORE_TABS=new Set(["subjects","notes","importer","results","announcements","assignments","doubts"]);

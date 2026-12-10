@@ -1,0 +1,3 @@
+v17 Learning World — initial upgrade
+Added a student dashboard mission map, adaptive arithmetic practice (addition and multiplication), and an interactive gram-to-milligram balance. No paid API or new Firebase operations. Progress is local to the browser and scoped by student UID. The map covers only these sample modules, not the full syllabus. Original rules and exam logic unchanged.
+Upload the files inside this project folder to the existing GitHub Pages repository after backing up the current version. Test with a student account before releasing to everyone. No live deployment performed. Browser rendering, real authentication, and Firebase security were not tested. JavaScript syntax and deterministic arithmetic generation checked.

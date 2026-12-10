@@ -264,6 +264,18 @@ service cloud.firestore {
       }
     }
 
+    match /mathLabs/{id} {
+      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass() && resource.data.published == true);
+      function validLab(){return request.resource.data.keys().hasOnly(['classId','title','html','published','createdAt'])
+        && request.resource.data.classId is string && request.resource.data.classId.size() > 0 && request.resource.data.classId.size() <= 200
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 100
+        && request.resource.data.html is string && request.resource.data.html.size() > 0 && request.resource.data.html.size() <= 450000
+        && request.resource.data.published is bool && request.resource.data.createdAt is timestamp;}
+      allow create: if isTeacher() && validLab() && request.resource.data.createdAt == request.time;
+      allow update: if isTeacher() && validLab() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['published']);
+      allow delete: if isTeacher();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

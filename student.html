@@ -25,7 +25,7 @@
   section.hero.topbar .learn-symbol{display:none!important} section.hero.topbar .star,section.hero.topbar .sparkle-sweep{display:block!important}
 }
 @media(max-width:370px){section.hero.topbar{grid-template-columns:minmax(0,1fr) 62px!important;padding:56px 11px 13px!important;gap:6px!important}section.hero.topbar .profile-orbit{width:52px!important;height:52px!important;flex-basis:52px!important}section.hero.topbar .profile-orbit .avatar,section.hero.topbar .profile-orbit .avatar-placeholder{width:44px!important;height:44px!important}section.hero.topbar h1{font-size:17px!important}section.hero.topbar p#who{font-size:9.5px!important}section.hero.topbar>button#logout{min-width:62px!important;padding:8px 6px!important;font-size:10px!important}}
-</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"></head>
+</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"></head>
 <body>
 <div class="fab-row"><button id="soundBtn" class="sound-fab" type="button" title="Toggle sound">🔇</button><button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button></div>
 <div class="wrap">
@@ -227,9 +227,11 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 
 </div>
 
-<script src="premium-shell.js?v=11"></script>
+<script src="premium-shell.js?v=11"></script><script src="studio.js?v=18"></script>
 <script type="module">
+import {initStudentLabs} from "./lab-manager.js";
 import {initStudyDesk, updateDeadlines} from "./study-desk.js";
+import {initLearningWorld} from "./learning-world.js";
 import {initLearningPlus,compressAvatar} from "./learning-plus.js";
 let confettiBurst=()=>{},playChime=()=>{},toast=()=>{},isSoundOn=()=>false,setSoundOn=()=>{},mountBlobs=()=>{},mountCardTilt=()=>{},mountButtonRipples=()=>{},mountHeroSparkle=()=>{};
 try{const fx=await import("./effects.js?v=9.0-stable");({confettiBurst,playChime,toast,isSoundOn,setSoundOn,mountBlobs,mountCardTilt,mountButtonRipples,mountHeroSparkle}=fx);mountBlobs();mountHeroSparkle();mountCardTilt();mountButtonRipples();}catch(e){console.warn("Optional effects unavailable",e);}
@@ -288,9 +290,11 @@ $("logout").onclick=async()=>{
 onAuthStateChanged(auth,async u=>{
  if(!u){location.href="index.html";return;}
  const p=await getDoc(doc(db,"users",u.uid));if(!p.exists()){await signOut(auth);location.href="index.html";return;}
- profile=p.data();$("welcome").textContent=`Hi, ${profile.name} 👋`;$("who").textContent=`${profile.className} · ${profile.email}`;
+ profile=p.data();
+ if(!document.querySelector(".math-lab"))initStudentLabs(db,profile);$("welcome").textContent=`Hi, ${profile.name} 👋`;$("who").textContent=`${profile.className} · ${profile.email}`;
  renderAvatar();
  initStudyDesk(u.uid);renderFocusWeek();
+ try{if(/^class5$/i.test(profile.classId))initLearningWorld(u.uid);}catch(e){console.warn("Learning world unavailable",e);}
  try{initLearningPlus({db,user:u,profile,getReviews:()=>reportAttempts.flatMap(a=>a.review||[])});}catch(e){console.error("Learning extras unavailable",e);showToast("Some extras could not load. Your core study tools are still available.");}
  const streakTask=updateStreak().then(()=>{renderBadges();renderXP(progressMine.length);}).catch(e=>console.warn("streak update deferred",e));
  await loadData();
@@ -299,7 +303,7 @@ onAuthStateChanged(auth,async u=>{
  const savedTab=localStorage.getItem(`lastTab:${u.uid}`);if(savedTab&&$(savedTab))openTab(savedTab,{remember:false,scroll:false});
 });
 
-const MORE_TABS=new Set(["assignments","revision","progress","history","games","doubts","desk","updates","account"]);
+const MORE_TABS=new Set(["assignments","revision","history","doubts","desk","updates","account"]);
 function closeMoreNav(){$("moreNavSheet").classList.add("hidden");$("moreNavSheet").setAttribute("aria-hidden","true");}
 function openTab(tabId,{remember=true,scroll=true}={}){
  const target=$(tabId);if(!target||!target.classList.contains("tab"))return;
@@ -429,7 +433,7 @@ $('coachPlan').onclick=()=>openChatGPTPrompt(`Act as my study coach. ${performan
 $('coachWeak').onclick=()=>{const weak=reportTopics[0];if(!weak)return showToast('Weak-topic data এখনো নেই');openChatGPTPrompt(weakTopicPrompt(weak));};
 $('coachQuiz').onclick=()=>{const weak=reportTopics[0],topic=weak?.label||'my current syllabus';openChatGPTPrompt(`আমি ${profile.className}-এর বাংলা-মাধ্যমের student। আমাকে ${topic} topic-এ 7-question adaptive oral quiz নাও। একবারে শুধু 1টি question করবে, আমার answer না পাওয়া পর্যন্ত পরের question বা correct answer বলবে না। ভুল হলে hint দেবে, শেষে strengths, misconception এবং next revision step বলবে। Context: ${performanceContext()}`);};
 
-const QUICK_SECTIONS=[['home','Home'],['notes','Notes'],['tests','Tests & Practice'],['assignments','Assignments'],['revision','Revision Centre'],['progress','Progress & Mastery'],['history','Test History'],['games','Learning Games'],['doubts','Ask a Doubt']];
+const QUICK_SECTIONS=[['home','Home'],['notes','Notes'],['tests','Tests & Practice'],['assignments','Assignments'],['revision','Revision Centre'],['progress','Progress & Mastery'],['history','Test History'],['games','Learning Games'],['doubts','Ask a Doubt'],['desk','My Desk'],['updates','Updates'],['account','Profile']];
 function quickFindItems(){return [
  ...QUICK_SECTIONS.map(([id,label])=>({type:'section',id,title:label,meta:'Section'})),
  ...notes.map(n=>({type:'note',id:n.id,title:n.title,meta:`Note · ${n.chapter||subjectName(n.subjectId)}`})),
