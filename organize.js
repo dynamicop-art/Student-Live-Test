@@ -1,0 +1,16 @@
+(()=>{
+const $=id=>document.getElementById(id);
+const groups={home:'Today',desk:'Study desk',updates:'Updates',games:'Practice',progress:'Progress',revision:'Revision',dashboard:'Overview'};
+const configured=new WeakMap();
+function setup(id){const root=$(id);if(!root)return;let state=configured.get(root);if(!state){const bar=document.createElement('div');bar.className='organize-picker';const title=document.createElement('label');title.textContent=groups[id]+' · Choose a tool';const select=document.createElement('select');select.setAttribute('aria-label',title.textContent);title.append(select);bar.append(title);root.prepend(bar);state={bar,select,items:[],chosen:null};configured.set(root,state);select.onchange=()=>{state.chosen=state.items[+select.value];apply(state);};}
+const items=[...root.children].filter(n=>n!==state.bar&&!n.matches('script,style')&&!n.classList.contains('organize-ignore'));if(items.length===state.items.length&&items.every((n,i)=>n===state.items[i]))return;const newLab=id==='games'&&items.find(n=>n.classList.contains('math-lab')&&!state.items.includes(n));state.items=items;if(newLab)state.chosen=newLab;if(!items.includes(state.chosen))state.chosen=items.find(n=>id==='games'&&n.classList.contains('math-lab'))||items[0];state.select.replaceChildren(...items.map((n,i)=>new Option(n.dataset.organizeTitle||n.querySelector('h2,h3,summary b,summary')?.textContent.trim().replace(/\s+/g,' ')||(['dashboard','home'].includes(id)?'Overview':'Tool '+(i+1)),i)));state.bar.hidden=items.length<2;apply(state);}
+function apply(s){s.items.forEach((n,i)=>{n.classList.toggle('organize-off',n!==s.chosen);if(n===s.chosen)s.select.value=i;});}
+function flattenGames(){const root=$('games');if(!root)return;for(const wrap of [...root.querySelectorAll(':scope > .extra-practice, :scope > .game-grid, :scope > .ultimate-lab-grid')]){for(const child of [...wrap.children]){if(child.matches('summary'))continue;wrap.before(child);}wrap.remove();}for(const wrap of [...root.querySelectorAll(':scope > .game-grid, :scope > .ultimate-lab-grid')]){while(wrap.firstElementChild)wrap.before(wrap.firstElementChild);wrap.remove();}const lab=root.querySelector('.math-lab');if(lab&&root.children[0]!==lab&& !configured.has(root))root.prepend(lab);}
+function refresh(){flattenGames();for(const id of Object.keys(groups))setup(id);}
+window.organizeRefresh=refresh;
+refresh();let queued=false;const observer=new MutationObserver(records=>{if(queued||!records.some(r=>r.type==='childList'&& (r.target.id in groups||r.target.classList?.contains('extra-practice'))))return;queued=true;queueMicrotask(()=>{queued=false;refresh();});});observer.observe(document.body,{childList:true,subtree:true});
+// Existing deep links can reveal the exact card without altering Firebase handlers.
+document.addEventListener('learning:section',e=>{refresh();});
+// Profile photo and progress links still open their respective tool.
+document.addEventListener('click',e=>{const b=e.target.closest('#profileEffect,#quickFocus,#openProgress,#historyToProgress');if(!b)return;queueMicrotask(()=>{const id=b.id==='profileEffect'?'account':b.id==='quickFocus'?'desk':'progress';const s=configured.get($(id));if(!s)return;const target=b.id==='quickFocus'?s.items.find(n=>n.querySelector('#pomoRing')):s.items[0];if(target){s.chosen=target;apply(s);}});});
+})();

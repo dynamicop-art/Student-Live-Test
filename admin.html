@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="math-lab.css?v=19"></head>
+<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"></head>
 <body>
 <button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button>
 <div class="wrap">
@@ -26,10 +26,10 @@
 <button data-tab="importer">⚡ Import Test</button><button data-tab="results">Live Results</button>
 <button data-tab="announcements">📣 Notices</button><button data-tab="assignments">📌 Assignments</button>
 <button data-tab="doubts">💬 Doubts</button>
-<button id="adminMoreNavBtn" class="mobile-more" type="button" aria-controls="adminMoreNavSheet" aria-expanded="false">☰ More</button>
+<button data-tab="labAdmin">Lab Manager</button><button id="adminMoreNavBtn" class="mobile-more" type="button" aria-controls="adminMoreNavSheet" aria-expanded="false">☰ More</button>
 </nav>
 
-<section id="dashboard" class="tab">
+<section id="labAdmin" class="tab hidden"><h2>Mathematics Laboratory</h2><div id="labAdminHost"></div></section><section id="dashboard" class="tab">
 <div class="statgrid">
 <div class="stat"><b id="stStudents">0</b>Students</div><div class="stat"><b id="stSubjects">0</b>Subjects</div>
 <div class="stat"><b id="stTests">0</b>Tests</div><div class="stat"><b id="stLive">0</b>Live attempts</div>
@@ -93,7 +93,7 @@
 <p class="muted">ছাত্রছাত্রীরা যেসব প্রশ্ন পাঠিয়েছে, এখান থেকে reply দিন।</p>
 <div id="doubtList"></div></section>
 
-<div id="adminMoreNavSheet" class="nav-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="adminMoreNavTitle" aria-hidden="true"><button id="closeAdminMoreNav" class="nav-sheet-backdrop" type="button" aria-label="Close menu"></button><div class="nav-sheet-card"><div class="nav-sheet-head"><b id="adminMoreNavTitle">Teacher Tools</b><button id="closeAdminMoreNavTop" type="button" class="secondary" aria-label="Close teacher tools">✕</button></div><div class="nav-sheet-grid"><button data-admin-tab="subjects">📘<span>Subjects</span></button><button data-admin-tab="notes">📝<span>Notes</span></button><button data-admin-tab="importer">⚡<span>Import Test</span></button><button data-admin-tab="results">📈<span>Results</span></button><button data-admin-tab="announcements">📣<span>Notices</span></button><button data-admin-tab="assignments">📌<span>Assignments</span></button><button data-admin-tab="doubts">💬<span>Doubts</span></button></div></div></div>
+<div id="adminMoreNavSheet" class="nav-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="adminMoreNavTitle" aria-hidden="true"><button id="closeAdminMoreNav" class="nav-sheet-backdrop" type="button" aria-label="Close menu"></button><div class="nav-sheet-card"><div class="nav-sheet-head"><b id="adminMoreNavTitle">Teacher Tools</b><button id="closeAdminMoreNavTop" type="button" class="secondary" aria-label="Close teacher tools">✕</button></div><div class="nav-sheet-grid"><button data-admin-tab="labAdmin">Laboratory Manager</button><button data-admin-tab="subjects">📘<span>Subjects</span></button><button data-admin-tab="notes">📝<span>Notes</span></button><button data-admin-tab="importer">⚡<span>Import Test</span></button><button data-admin-tab="results">📈<span>Results</span></button><button data-admin-tab="announcements">📣<span>Notices</span></button><button data-admin-tab="assignments">📌<span>Assignments</span></button><button data-admin-tab="doubts">💬<span>Doubts</span></button></div></div></div>
 </div></div>
 
 <script type="module">
@@ -232,7 +232,7 @@ onAuthStateChanged(auth,u=>{
  if(ok){loadAll().then(()=>initTeacherLabs(db,availableClasses)).catch(console.error);listenAttempts();}else{document.getElementById("mathLabManager")?.remove();}
 });
 
-const ADMIN_MORE_TABS=new Set(["subjects","notes","importer","results","announcements","assignments","doubts"]);
+const ADMIN_MORE_TABS=new Set(["labAdmin","subjects","notes","importer","results","announcements","assignments","doubts"]);
 function closeAdminMoreNav(){$("adminMoreNavSheet").classList.add("hidden");$("adminMoreNavSheet").setAttribute("aria-hidden","true");$("adminMoreNavBtn").setAttribute("aria-expanded","false");}
 function openAdminTab(tabId,{scroll=true}={}){
  const panel=$(tabId);if(!panel)return;
@@ -561,4 +561,4 @@ $("purgeSubmitted").onclick=async()=>{
  const snapshot=await getDocs(query(collection(db,"attempts"),where("status","==","submitted"))),docs=snapshot.docs,groups=new Map();docs.forEach(d=>{const a=d.data();groups.set(attemptGroupKey(a.uid,a.testId),{uid:a.uid,testId:a.testId});});groups.forEach((_,key)=>suppressedLeaderboardGroups.add(key));$("attemptActionMsg").textContent="Deleting submitted data...";
  try{await waitForAttemptProcessor();const leaderboardRefs=[...groups.values()].map(({uid,testId})=>doc(db,"leaderboardEntries",`${testId}_${uid}`));await deleteReferences([...docs.map(d=>d.ref),...leaderboardRefs]);latestAttempts=latestAttempts.filter(a=>a.status!=="submitted");$("attemptActionMsg").textContent=`✅ ${docs.length} submitted attempt(s) and matching leaderboard rows deleted.`;}catch(e){$("attemptActionMsg").textContent="⚠️ Bulk delete failed: "+e.message;}finally{groups.forEach((_,key)=>suppressedLeaderboardGroups.delete(key));renderAttempts();queueAttemptLifecycle();}
 };
-</script></body></html>
+</script><script src="organize.js?v=20"></script></body></html>

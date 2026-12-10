@@ -1,0 +1,7 @@
+v20 organized layout (based on v19)
+- Student Home, Desk, Updates, Practice, Progress and Revision show one tool card at a time via a selector. Existing exam and notes flow retained.
+- Teacher Laboratory Manager is a separate navigation destination (More on mobile); creation and published list have separate views.
+- Student published lab opens in an expanded view with Back. Built-in templates use compact portrait layouts. Already published labs are not replaced automatically; republish manually if desired.
+- Firestore rules and Firebase config unchanged. No new paid API.
+- Back up repository before uploading. Upload contents preserving subfolders, including lab-templates. Refresh after deployment. Existing v19 Firestore setup still applies.
+- Static syntax and ZIP checks performed; live auth, Firebase, student devices, exam regression not tested. Long data lists and forms may still scroll; this is not a strict no-scroll app.
