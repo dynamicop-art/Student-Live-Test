@@ -25,24 +25,13 @@
   section.hero.topbar .learn-symbol{display:none!important} section.hero.topbar .star,section.hero.topbar .sparkle-sweep{display:block!important}
 }
 @media(max-width:370px){section.hero.topbar{grid-template-columns:minmax(0,1fr) 62px!important;padding:56px 11px 13px!important;gap:6px!important}section.hero.topbar .profile-orbit{width:52px!important;height:52px!important;flex-basis:52px!important}section.hero.topbar .profile-orbit .avatar,section.hero.topbar .profile-orbit .avatar-placeholder{width:44px!important;height:44px!important}section.hero.topbar h1{font-size:17px!important}section.hero.topbar p#who{font-size:9.5px!important}section.hero.topbar>button#logout{min-width:62px!important;padding:8px 6px!important;font-size:10px!important}}
-</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=25"><link rel="stylesheet" href="app21.css?v=25"><link rel="stylesheet" href="lab22.css?v=22"></head>
+</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"></head>
 <body>
 <div class="fab-row"><button id="soundBtn" class="sound-fab" type="button" title="Toggle sound">🔇</button><button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button></div>
 <div class="wrap">
-<section class="hero topbar hero-v25">
-  <div class="hero-photo-pane">
-    <div class="hero-photo-wave" aria-hidden="true"></div>
-    <span class="profile-orbit hero-orbit" id="profileEffect" role="button" tabindex="0" aria-label="Change profile picture" title="Change profile picture"><span id="avatarBox"></span><i class="online-dot" title="Online"></i></span>
-  </div>
-  <div class="hero-info-pane">
-    <div class="brand-line"><span class="brand-dot"></span> Arpan Learning Suite</div>
-    <h1 id="welcome">My Learning Hub</h1>
-    <p id="who"></p>
-    <div class="hero-mini-note">Student workspace · one-screen learning experience</div>
-  </div>
-  <div class="hero-action-pane">
-    <button id="logout" class="secondary">Logout</button>
-  </div>
+<section class="hero topbar">
+  <div class="avatar-row"><span class="profile-orbit" id="profileEffect" role="button" tabindex="0" aria-label="Change profile picture" title="Change profile picture"><span id="avatarBox"></span><i class="online-dot" title="Online"></i></span><div><div class="brand-line"><span class="brand-dot"></span> Arpan Learning Suite</div><h1 id="welcome">My Learning Hub</h1><p id="who"></p></div></div>
+  <button id="logout" class="secondary">Logout</button>
 </section>
 <nav class="nav student-nav">
   <button class="active" data-tab="home">🏠 Home</button>
@@ -52,7 +41,7 @@
   <button data-tab="revision">🧠 Revision</button>
   <button data-tab="progress">📊 Progress</button>
   <button data-tab="history">🗂️ Test History</button>
-  <button data-tab="games">🧪 Practice Lab</button>
+  <button data-tab="games">🎮 Games</button>
   <button data-tab="doubts">💬 Doubts</button>
   <button id="moreNavBtn" class="mobile-more" type="button">☰ More</button>
 </nav>
@@ -209,7 +198,7 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 </section>
 
 <!-- ================= LEARNING GAMES ================= -->
-<section id="games" class="tab hidden"><div class="card"><span class="pill">JUST FOR FUN</span><h2>🎮 Learning Games</h2><p class="muted">Practice only—game scores exam result বা leaderboard-এ যোগ হবে না।</p></div><div class="grid2 game-grid">
+<section id="games" class="tab hidden"><section id="labStartup" class="card lab22" role="status"><h2>Practice Laboratory</h2><p>Loading your class laboratories…</p></section><div class="card"><span class="pill">JUST FOR FUN</span><h2>🎮 Learning Games</h2><p class="muted">Practice only—game scores exam result বা leaderboard-এ যোগ হবে না।</p></div><div class="grid2 game-grid">
   <div class="card game-card math-game"><div class="game-icon">➗</div><h2>Math Sprint</h2><p class="muted">10টি দ্রুত arithmetic challenge solve করো।</p><div class="game-score"><span>Score <b id="mathScore">0</b></span><span>Best <b id="mathBest">0</b></span></div><div id="mathQuestion" class="game-question">Ready?</div><div class="game-answer-row"><input id="mathAnswer" type="number" inputmode="numeric" placeholder="Your answer"><button id="mathCheck">Check</button></div><p id="mathFeedback" class="game-feedback muted">Start চাপো।</p><button id="mathStart" class="secondary">Start Math Sprint</button></div>
   <div class="card game-card physics-game"><div class="game-icon">⚛️</div><h2>Force Lab</h2><p class="muted">Mass × acceleration ব্যবহার করে force বেছে নাও।</p><div class="game-score"><span>Score <b id="physicsScore">0</b></span><span>Best <b id="physicsBest">0</b></span></div><div class="physics-track"><div id="physicsCart" class="physics-cart">▣</div></div><div id="physicsQuestion" class="game-question">F = m × a</div><div id="physicsOptions" class="physics-options"></div><p id="physicsFeedback" class="game-feedback muted">Start চাপো।</p><button id="physicsStart" class="secondary">Start Force Lab</button></div>
 </div>
@@ -224,7 +213,7 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 <div id="replayOverlay" class="modal-overlay hidden"><div class="modal-card replay-modal"><div class="topbar"><div><span class="section-kicker">EXAM TELEMETRY</span><h3 id="replayTitle">Exam Replay</h3></div><button id="replayClose" class="secondary">✕</button></div><div id="replayInsights" class="replay-insights"></div><div id="replayTimeline" class="replay-timeline"></div></div></div>
 <div id="quickFindOverlay" class="modal-overlay hidden"><div class="modal-card quick-find-modal"><div class="topbar"><div><span class="section-kicker">UNIVERSAL SEARCH</span><h3>⌘ Quick Find</h3></div><button id="quickFindClose" class="secondary">✕</button></div><input id="quickFindInput" class="quick-find-input" autocomplete="off" placeholder="Search notes, tests, assignments, sections…"><div id="quickFindResults" class="quick-find-results"></div><p class="muted quick-find-hint">Tip: Ctrl/⌘ + K opens this from anywhere.</p></div></div>
 
-<div id="moreNavSheet" class="nav-sheet hidden" aria-hidden="true"><button id="closeMoreNav" class="nav-sheet-backdrop" type="button" aria-label="Close menu"></button><div class="nav-sheet-card"><div class="nav-sheet-head"><b>More Sections</b><button id="closeMoreNavTop" type="button" class="secondary">✕</button></div><div class="nav-sheet-grid"><button data-open-tab="assignments">📌<span>Assignments</span></button><button data-open-tab="revision">🧠<span>Revision</span></button><button data-open-tab="progress">📊<span>Progress</span></button><button data-open-tab="history">🗂️<span>History</span></button><button data-open-tab="games">🧪<span>Practice Lab</span></button><button data-open-tab="doubts">💬<span>Doubts</span></button></div></div></div>
+<div id="moreNavSheet" class="nav-sheet hidden" aria-hidden="true"><button id="closeMoreNav" class="nav-sheet-backdrop" type="button" aria-label="Close menu"></button><div class="nav-sheet-card"><div class="nav-sheet-head"><b>More Sections</b><button id="closeMoreNavTop" type="button" class="secondary">✕</button></div><div class="nav-sheet-grid"><button data-open-tab="assignments">📌<span>Assignments</span></button><button data-open-tab="revision">🧠<span>Revision</span></button><button data-open-tab="progress">📊<span>Progress</span></button><button data-open-tab="history">🗂️<span>History</span></button><button data-open-tab="games">🎮<span>Games</span></button><button data-open-tab="doubts">💬<span>Doubts</span></button></div></div></div>
 
 <!-- ================= DOUBTS ================= -->
 <section id="doubts" class="tab hidden">
@@ -240,10 +229,10 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 
 <script src="premium-shell.js?v=11"></script><script src="studio.js?v=18"></script>
 <script type="module">
-import {initStudentLabs} from "./lab-manager.js?v=24";
+import {initStudentLabs} from "./lab-manager.js?v=26";
 import {initStudyDesk, updateDeadlines} from "./study-desk.js";
 import {initLearningWorld} from "./learning-world.js";
-import {initLearningPlus,compressAvatar} from "./learning-plus.js";
+import {initLearningPlus,compressAvatar} from "./learning-plus.js?v=26";
 let confettiBurst=()=>{},playChime=()=>{},toast=()=>{},isSoundOn=()=>false,setSoundOn=()=>{},mountBlobs=()=>{},mountCardTilt=()=>{},mountButtonRipples=()=>{},mountHeroSparkle=()=>{};
 try{const fx=await import("./effects.js?v=9.0-stable");({confettiBurst,playChime,toast,isSoundOn,setSoundOn,mountBlobs,mountCardTilt,mountButtonRipples,mountHeroSparkle}=fx);mountBlobs();mountHeroSparkle();mountCardTilt();mountButtonRipples();}catch(e){console.warn("Optional effects unavailable",e);}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
@@ -265,7 +254,7 @@ updateNetworkBadge();window.addEventListener('online',updateNetworkBadge);window
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installAppBtn').classList.remove('hidden');});
 window.addEventListener('appinstalled',()=>{$('installAppBtn').classList.add('hidden');deferredInstallPrompt=null;showToast('✅ App installed');});
 $('installAppBtn').onclick=async()=>{if(!deferredInstallPrompt)return showToast('Install option browser menu-তে পাওয়া যেতে পারে।');deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installAppBtn').classList.add('hidden');};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker unavailable',e)));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26').catch(e=>console.warn('Service worker unavailable',e)));
 window.addEventListener('unhandledrejection',e=>{console.error('Unhandled app error',e.reason);if(!String(e.reason||'').includes('permission'))showToast('একটি operation complete হয়নি—আবার চেষ্টা করো।');});
 
 function consumeSharedPracticeImport(){
@@ -302,18 +291,16 @@ onAuthStateChanged(auth,async u=>{
  if(!u){location.href="index.html";return;}
  const p=await getDoc(doc(db,"users",u.uid));if(!p.exists()){await signOut(auth);location.href="index.html";return;}
  profile=p.data();
- if(!document.querySelector(".math-lab"))initStudentLabs(db,profile);$("welcome").textContent=`Hi, ${profile.name} 👋`;$("who").textContent=`${profile.className} · ${profile.email}`;
+ $("welcome").textContent=`Hi, ${profile.name} 👋`;$("who").textContent=`${profile.className} · ${profile.email}`;
  renderAvatar();
  initStudyDesk(u.uid);renderFocusWeek();
  try{if(/^class5$/i.test(profile.classId))initLearningWorld(u.uid);}catch(e){console.warn("Learning world unavailable",e);}
  try{initLearningPlus({db,user:u,profile,getReviews:()=>reportAttempts.flatMap(a=>a.review||[])});}catch(e){console.error("Learning extras unavailable",e);showToast("Some extras could not load. Your core study tools are still available.");}
+ try{await initStudentLabs(db,profile);}catch(e){console.error("Lab startup failed",e);const root=document.querySelector("#games>.lab22")||$("labStartup");if(root)root.textContent="Laboratory could not start: "+(e.message||e);}
  const streakTask=updateStreak().then(()=>{renderBadges();renderXP(progressMine.length);}).catch(e=>console.warn("streak update deferred",e));
  await loadData();
  await streakTask;
  consumeSharedPracticeImport();consumeDuelChallenge();
-// v25 UI declutter: keep only useful quick actions on the student header.
-queueMicrotask(()=>{const strip=document.querySelector('.utility-strip');if(strip){[...strip.querySelectorAll('button,a,.science-controls')].forEach(node=>{const txt=(node.textContent||'').trim();if(/Quick Find|Install App|Class Lounge|Calm mode|Online/i.test(txt))return;if(node.id==='quickFindBtn'||node.id==='installAppBtn')return;node.remove();});}document.querySelector('#games > .card')?.remove();document.querySelector('#games > .grid2.game-grid')?.remove();document.querySelector('#games > .ultimate-lab-grid')?.remove();const kickoff=document.querySelector('#games > .card');if(kickoff && !kickoff.querySelector('.section-kicker')) kickoff.remove();});
-
  const savedTab=localStorage.getItem(`lastTab:${u.uid}`);if(savedTab&&$(savedTab))openTab(savedTab,{remember:false,scroll:false});
 });
 
@@ -722,7 +709,7 @@ function printQuestionPaper(test){
  if(!test?.questions?.length)return showToast("Question paper পাওয়া যায়নি");
  const body=test.questions.map((q,i)=>`<section><b>${i+1}. ${escapeHTML(q.q)}</b>${q.o.map((o,j)=>`<div>${String.fromCharCode(65+j)}. ${escapeHTML(o)}</div>`).join("")}</section>`).join("");
  const w=window.open("","_blank");if(!w)return showToast("Popup blocked");
- w.document.write(`<html><head><title>${escapeHTML(test.title)}</title><style>body{font-family:sans-serif;padding:28px;color:#222}header{border-bottom:2px solid #6d28d9;margin-bottom:20px}section{break-inside:avoid;margin:18px 0;line-height:1.6}section div{margin-left:20px}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"></head><body><header><h1>${escapeHTML(test.title)}</h1><p>${escapeHTML(profile.className)} · ${escapeHTML(test.chapter||"")}</p></header>${body}<p>Answer key intentionally excluded.</p></body></html>`);w.document.close();w.print();
+ w.document.write(`<html><head><title>${escapeHTML(test.title)}</title><style>body{font-family:sans-serif;padding:28px;color:#222}header{border-bottom:2px solid #6d28d9;margin-bottom:20px}section{break-inside:avoid;margin:18px 0;line-height:1.6}section div{margin-left:20px}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"></head><body><header><h1>${escapeHTML(test.title)}</h1><p>${escapeHTML(profile.className)} · ${escapeHTML(test.chapter||"")}</p></header>${body}<p>Answer key intentionally excluded.</p></body></html>`);w.document.close();w.print();
 }
 
 /* ---------- ASSIGNMENTS ---------- */
@@ -845,7 +832,7 @@ async function loadProgressAndLeaderboard(useCache=false,loadLeaderboard=true){
  document.querySelectorAll(".printBtn").forEach(b=>b.onclick=()=>{
   const a=mine.find(x=>x.id===b.dataset.id);
   const w=window.open("","_blank");if(!w)return showToast("Allow popups to print this result.");
-  w.document.write(`<html><head><title>${escapeHTML(a.testTitle)} - Result</title><style>body{font-family:sans-serif;padding:40px;text-align:center}h1{color:#4c1d95}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"></head><body><h2>Arpan Learning Suite</h2><h1>${escapeHTML(a.testTitle)}</h1><p>Student: ${escapeHTML(profile.name)} (${escapeHTML(profile.className)})</p><h1>${a.score} / ${a.total}</h1><p style="font-size:22px"><b>${a.percentage}%</b></p></body></html>`);
+  w.document.write(`<html><head><title>${escapeHTML(a.testTitle)} - Result</title><style>body{font-family:sans-serif;padding:40px;text-align:center}h1{color:#4c1d95}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"></head><body><h2>Arpan Learning Suite</h2><h1>${escapeHTML(a.testTitle)}</h1><p>Student: ${escapeHTML(profile.name)} (${escapeHTML(profile.className)})</p><h1>${a.score} / ${a.total}</h1><p style="font-size:22px"><b>${a.percentage}%</b></p></body></html>`);
   w.document.close();w.print();
  });
 
@@ -877,7 +864,7 @@ $("printReport").onclick=()=>{
  const avg=Math.round(reportAttempts.filter(a=>a.percentage!=null).reduce((s,a)=>s+a.percentage,0)/Math.max(1,reportAttempts.filter(a=>a.percentage!=null).length));
  const rows=x=>x.map(r=>`<tr><td>${escapeHTML(r.label)}</td><td>${r.pct}%</td></tr>`).join("");
  const history=reportAttempts.map(a=>`<tr><td>${escapeHTML(a.testTitle)}</td><td>${a.score??"—"}/${a.total??"—"} (${a.percentage??"—"}%)</td></tr>`).join("");
- const w=window.open("","_blank");if(!w)return showToast("Popup blocked");w.document.write(`<html><head><title>Progress Report</title><style>body{font-family:sans-serif;padding:35px;color:#222}h1,h2{color:#6d28d9}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"></head><body><h1>Arpan Learning Suite</h1><p>${escapeHTML(profile.name)} · ${escapeHTML(profile.className)}</p><h2>Overall Average: ${avg}%</h2><h2>Subjects</h2><table>${rows(reportSubjects)}</table><h2>Topics</h2><table>${rows(reportTopics)}</table><h2>Test History</h2><table>${history}</table></body></html>`);w.document.close();w.print();
+ const w=window.open("","_blank");if(!w)return showToast("Popup blocked");w.document.write(`<html><head><title>Progress Report</title><style>body{font-family:sans-serif;padding:35px;color:#222}h1,h2{color:#6d28d9}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"></head><body><h1>Arpan Learning Suite</h1><p>${escapeHTML(profile.name)} · ${escapeHTML(profile.className)}</p><h2>Overall Average: ${avg}%</h2><h2>Subjects</h2><table>${rows(reportSubjects)}</table><h2>Topics</h2><table>${rows(reportTopics)}</table><h2>Test History</h2><table>${history}</table></body></html>`);w.document.close();w.print();
 };
 
 let currentPracticeQuestions=[];
@@ -988,4 +975,4 @@ function listenMyDoubts(){
   $("myDoubts").innerHTML=items.map(x=>`<div class="doubt-item"><div class="topbar"><span class="pill">${escapeHTML(subjectName(x.subjectId))}</span><span class="${x.status==='open'?'status-open':'status-answered'}">${x.status==='open'?'⏳ Waiting':'✅ Answered'}</span></div><p class="doubt-q">${escapeHTML(x.question)}</p>${x.answer?`<div class="doubt-a">${escapeHTML(x.answer)}</div>`:""}</div>`).join("")||"<p class='muted'>এখনো কোনো doubt পাঠাওনি।</p>";
  });
 }
-</script><script src="vivid-motion.js?v=13"></script><script src="organize.js?v=25"></script><script src="app21.js?v=25"></script></body></html>
+</script><script src="vivid-motion.js?v=13"></script><script src="playful.js?v=14"></script><script src="space-mission.js?v=15"></script><script src="little-lab.js?v=16"></script><script src="organize.js?v=22"></script><script src="app21.js?v=21"></script></body></html>
