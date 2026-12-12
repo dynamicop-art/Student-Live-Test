@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"></head>
-<body>
+<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="teacher23.css?v=23"></head>
+<body class="teacher23">
 <button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button>
 <div class="wrap">
 <section class="hero topbar"><div><div class="brand-line"><span class="brand-dot"></span> Arpan Learning Suite</div><h1>Teacher Command Center</h1><p>Students, subjects, notes, assessments এবং live performance — সব এক clean workspace থেকে manage করুন।</p></div><button id="logout" class="secondary">Logout</button></section>
@@ -101,7 +101,7 @@ let mountCardTilt=()=>{},mountButtonRipples=()=>{},mountHeroSparkle=()=>{};try{c
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 import {getFirestore,collection,doc,setDoc,addDoc,getDocs,getDoc,query,where,onSnapshot,updateDoc,deleteDoc,serverTimestamp,runTransaction,writeBatch} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
-import {initTeacherLabs} from "./lab-manager.js";
+import {initTeacherLabs} from "./lab-manager.js?v=23";
 import {firebaseConfig,TEACHER_EMAIL} from "./config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let adminInvites=[],adminSubjects=[],adminTests=[],adminTestsLoaded=false;
@@ -561,4 +561,4 @@ $("purgeSubmitted").onclick=async()=>{
  const snapshot=await getDocs(query(collection(db,"attempts"),where("status","==","submitted"))),docs=snapshot.docs,groups=new Map();docs.forEach(d=>{const a=d.data();groups.set(attemptGroupKey(a.uid,a.testId),{uid:a.uid,testId:a.testId});});groups.forEach((_,key)=>suppressedLeaderboardGroups.add(key));$("attemptActionMsg").textContent="Deleting submitted data...";
  try{await waitForAttemptProcessor();const leaderboardRefs=[...groups.values()].map(({uid,testId})=>doc(db,"leaderboardEntries",`${testId}_${uid}`));await deleteReferences([...docs.map(d=>d.ref),...leaderboardRefs]);latestAttempts=latestAttempts.filter(a=>a.status!=="submitted");$("attemptActionMsg").textContent=`✅ ${docs.length} submitted attempt(s) and matching leaderboard rows deleted.`;}catch(e){$("attemptActionMsg").textContent="⚠️ Bulk delete failed: "+e.message;}finally{groups.forEach((_,key)=>suppressedLeaderboardGroups.delete(key));renderAttempts();queueAttemptLifecycle();}
 };
-</script><script src="organize.js?v=20"></script></body></html>
+</script><script src="organize.js?v=20"></script><script src="teacher23.js?v=23"></script></body></html>

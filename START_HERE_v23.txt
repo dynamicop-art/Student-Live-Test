@@ -1,0 +1,7 @@
+V23 TEACHER CONTROL
+1. Back up repository and existing deployed Firestore rules. Avoid updating during exams.
+2. In Firebase Console > Firestore Database > Rules, compare your current rules with firestore.rules. Add the new labVisibility match block within /databases/{database}/documents (or publish the supplied full rules only if your existing rules match v22). Publish rules before uploading website. Existing mathLabs rules must also be deployed.
+3. Upload all ZIP contents to GitHub Pages, including teacher23.js/css and lab-templates. Wait for deployment and reload.
+4. Teacher: Lab Manager > Upload > class > title > HTML or ZIP > preview > publish. HTML must be self-contained UTF-8, max 450000 bytes; ZIP only root index.html. Network and external assets are blocked in sandbox.
+5. Manage labs: select class, preview, publish/unpublish or permanently delete uploaded games. Built-in chapter labs can be hidden/restored for that class, not physically deleted from public GitHub files. Students reload to see changes.
+6. Verify teacher login, class 5/9/12 students, access rules, HTML and ZIP uploads, hide/restore and delete on a test branch/project. Live Firebase was not tested. No new paid API, normal Firebase quotas apply.
