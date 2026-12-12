@@ -1,6 +1,6 @@
 /* RESTORED v9 FULL STABLE
    Network-first for code, safe cache for static assets, and automatic cleanup of every older shell. */
-const CACHE='arpan-learning-suite-v23-teacher';
+const CACHE='arpan-learning-suite-v24-lab-sync';
 const CORE=['./','./index.html','./student.html','./student_test.html','./admin.html','./teacher_dashboard.html','./app21.css','./app21.js','./organize.css','./organize.js','./style.css','./effects.js','./community.html','./community.js','./community.css','./finish.css','./math-lab.css','./lab22.css','./lab-templates/measurement.html','./lab-templates/numbers.html','./lab-templates/geometry.html','./teacher23.css','./teacher23.js','./lab-manager.js','./lab-zip.js','./studio.js','./studio.css','./learning-world.js','./learning-world.css','./little-lab.js','./little-lab.css','./space-mission.js','./space-mission.css','./playful.css','./playful.js','./vivid.css','./vivid-motion.js','./learning-plus.js','./learning-plus.css','./premium.css','./premium-shell.js','./refresh.css','./study-desk.js','./study-art.svg','./config.js','./manifest.webmanifest','./app-icon-192.png','./app-icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('arpan-learning-suite-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

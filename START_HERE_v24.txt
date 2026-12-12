@@ -1,0 +1,4 @@
+V24 LAB SYNC FIX
+Back up your GitHub repository and Firestore rules. Upload all ZIP contents at repository root. Wait for Pages deployment. No new rule changes are required if v23 rules are already deployed correctly. Compare the mathLabs and labVisibility blocks in supplied firestore.rules against your deployed rules. Do not loosen permissions.
+Teacher: upload HTML, select exact class, Publish. Success shows class ID and document ID. Student: open Lab > Teacher uploads; live listener updates the list. Refresh labs reconnects both listeners. Compare the student class ID with teacher class ID. If error appears, copy the exact error. If using installed app, reload after deployment.
+Local syntax and ZIP checks only; no live authenticated Firestore testing.
