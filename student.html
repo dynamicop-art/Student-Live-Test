@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head>
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');const savedSkin=localStorage.getItem('studentColorTheme')||'violet';document.documentElement.setAttribute('data-skin',savedSkin);}catch(e){}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4c1d95"><meta name="color-scheme" content="light dark">
 <title>My Learning Space · Arpan Learning Suite</title>
@@ -25,12 +25,23 @@
   section.hero.topbar .learn-symbol{display:none!important} section.hero.topbar .star,section.hero.topbar .sparkle-sweep{display:block!important}
 }
 @media(max-width:370px){section.hero.topbar{grid-template-columns:minmax(0,1fr) 62px!important;padding:56px 11px 13px!important;gap:6px!important}section.hero.topbar .profile-orbit{width:52px!important;height:52px!important;flex-basis:52px!important}section.hero.topbar .profile-orbit .avatar,section.hero.topbar .profile-orbit .avatar-placeholder{width:44px!important;height:44px!important}section.hero.topbar h1{font-size:17px!important}section.hero.topbar p#who{font-size:9.5px!important}section.hero.topbar>button#logout{min-width:62px!important;padding:8px 6px!important;font-size:10px!important}}
-</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"></head>
+</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"></head>
 <body>
 <div class="fab-row"><button id="soundBtn" class="sound-fab" type="button" title="Toggle sound">🔇</button><button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button></div>
 <div class="wrap">
-<section class="hero topbar">
-  <div class="avatar-row"><span class="profile-orbit" id="profileEffect" role="button" tabindex="0" aria-label="Change profile picture" title="Change profile picture"><span id="avatarBox"></span><i class="online-dot" title="Online"></i></span><div><div class="brand-line"><span class="brand-dot"></span> Arpan Learning Suite</div><h1 id="welcome">My Learning Hub</h1><p id="who"></p></div></div>
+<section class="hero topbar hero-sketch-card">
+  <div class="avatar-row sketch-hero-row">
+    <span class="profile-orbit sketch-photo-panel" id="profileEffect" role="button" tabindex="0" aria-label="Change profile picture" title="Change profile picture">
+      <span id="avatarBox"></span>
+      <i class="online-dot" title="Online"></i>
+    </span>
+    <div class="sketch-copy-panel">
+      <div class="brand-line"><span class="brand-dot"></span> Arpan Learning Suite</div>
+      <h1 id="welcome">My Learning Hub</h1>
+      <p id="who"></p>
+      <div class="hero-subcopy">Student workspace</div>
+    </div>
+  </div>
   <button id="logout" class="secondary">Logout</button>
 </section>
 <nav class="nav student-nav">
@@ -106,7 +117,8 @@
       <div class="card"><h2>⏱️ Pomodoro Study Timer</h2><div class="pomo-box"><div class="pomo-ring" id="pomoRing" data-time="25:00" style="--pct:0"></div><div><div class="row" style="max-width:280px"><select id="pomoMode"><option value="25">Focus 25 min</option><option value="5">Short break 5 min</option><option value="15">Long break 15 min</option></select></div><div class="pomo-actions"><button id="pomoStart" class="secondary">▶️ Start</button><button id="pomoPause" class="secondary">⏸️ Pause</button><button id="pomoReset" class="secondary">🔄 Reset</button></div></div></div></div>
 
       <div class="home-mini-tools">
-        <div class="card"><h2>🖼️ Profile Picture</h2><p class="muted">JPG, PNG বা WebP (সর্বোচ্চ 10 MB) — ছবি নিজে থেকেই ছোট হবে।</p><div class="row"><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><button id="saveAvatar" class="secondary">Save Picture</button></div><p id="avatarMsg" class="muted"></p></div>
+        <div class="card"><h2>🖼️ Profile Picture</h2><p class="muted">JPG, PNG বা WebP (সর্বোচ্চ 10 MB) — header-এ cover style-এ fit হবে। Saved file size আগের চেয়ে বড় রাখা হয়েছে।</p><div class="row"><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"><button id="saveAvatar" class="secondary">Save Picture</button></div><p id="avatarMsg" class="muted"></p></div>
+        <div class="card theme-card"><h2>🎨 Color Customization</h2><p class="muted">তোমার পছন্দের look বেছে নাও।</p><div class="theme-palette" id="themePalette" role="listbox" aria-label="Choose color theme"></div><p id="themeSkinMsg" class="muted">Current theme: Violet Bloom</p></div>
         <div class="card"><h2>📚 My Subjects</h2><div id="subjects" class="grid"></div></div>
       </div>
     </div>
@@ -254,7 +266,7 @@ updateNetworkBadge();window.addEventListener('online',updateNetworkBadge);window
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installAppBtn').classList.remove('hidden');});
 window.addEventListener('appinstalled',()=>{$('installAppBtn').classList.add('hidden');deferredInstallPrompt=null;showToast('✅ App installed');});
 $('installAppBtn').onclick=async()=>{if(!deferredInstallPrompt)return showToast('Install option browser menu-তে পাওয়া যেতে পারে।');deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installAppBtn').classList.add('hidden');};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26').catch(e=>console.warn('Service worker unavailable',e)));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=27').catch(e=>console.warn('Service worker unavailable',e)));
 window.addEventListener('unhandledrejection',e=>{console.error('Unhandled app error',e.reason);if(!String(e.reason||'').includes('permission'))showToast('একটি operation complete হয়নি—আবার চেষ্টা করো।');});
 
 function consumeSharedPracticeImport(){
@@ -264,8 +276,19 @@ function consumeSharedPracticeImport(){
 }
 
 /* ---------- THEME ---------- */
-function applyThemeBtn(){const dark=document.documentElement.getAttribute("data-theme")==="dark";$("themeBtn").textContent=dark?"☀️":"🌙";const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#150f28":"#4c1d95";}
-applyThemeBtn();
+const COLOR_THEMES=[
+ {id:"violet",name:"Violet Bloom",swatch:["#6d28d9","#0891b2"]},
+ {id:"ocean",name:"Ocean Blue",swatch:["#2563eb","#0ea5e9"]},
+ {id:"emerald",name:"Emerald",swatch:["#0f766e","#22c55e"]},
+ {id:"rose",name:"Rose Pink",swatch:["#db2777","#f97316"]},
+ {id:"sunset",name:"Sunset Gold",swatch:["#ea580c","#f59e0b"]},
+ {id:"indigo",name:"Royal Indigo",swatch:["#4338ca","#7c3aed"]},
+ {id:"cocoa",name:"Cocoa Mint",swatch:["#7c5a3c","#14b8a6"]}
+];
+function applyColorTheme(themeId){const chosen=COLOR_THEMES.find(t=>t.id===themeId)||COLOR_THEMES[0];document.documentElement.setAttribute('data-skin',chosen.id);try{localStorage.setItem('studentColorTheme',chosen.id);}catch(e){}const msg=$("themeSkinMsg");if(msg)msg.textContent='Current theme: '+chosen.name;const meta=document.querySelector('meta[name="theme-color"]');const dark=document.documentElement.getAttribute("data-theme")==="dark";if(meta){meta.content=dark?chosen.swatch[0]:chosen.swatch[0];}document.querySelectorAll('#themePalette .theme-choice').forEach(btn=>btn.classList.toggle('active',btn.dataset.theme===chosen.id));}
+function renderThemePalette(){const host=$("themePalette");if(!host)return;host.innerHTML='';for(const item of COLOR_THEMES){const b=document.createElement('button');b.type='button';b.className='theme-choice';b.dataset.theme=item.id;b.setAttribute('role','option');b.setAttribute('aria-label',item.name);b.innerHTML=`<span class="theme-swatch" style="--sw1:${item.swatch[0]};--sw2:${item.swatch[1]}"></span><span>${item.name}</span>`;b.onclick=()=>applyColorTheme(item.id);host.append(b);}applyColorTheme(document.documentElement.getAttribute('data-skin')||'violet');}
+function applyThemeBtn(){const dark=document.documentElement.getAttribute("data-theme")==="dark";$("themeBtn").textContent=dark?"☀️":"🌙";const meta=document.querySelector('meta[name="theme-color"]');const active=COLOR_THEMES.find(t=>t.id===(document.documentElement.getAttribute('data-skin')||'violet'))||COLOR_THEMES[0];if(meta)meta.content=dark?active.swatch[0]:active.swatch[0];}
+applyThemeBtn();renderThemePalette();
 $("themeBtn").onclick=()=>{
  const dark=document.documentElement.getAttribute("data-theme")==="dark";
  if(dark){document.documentElement.removeAttribute("data-theme");localStorage.setItem("theme","light");}
@@ -709,7 +732,7 @@ function printQuestionPaper(test){
  if(!test?.questions?.length)return showToast("Question paper পাওয়া যায়নি");
  const body=test.questions.map((q,i)=>`<section><b>${i+1}. ${escapeHTML(q.q)}</b>${q.o.map((o,j)=>`<div>${String.fromCharCode(65+j)}. ${escapeHTML(o)}</div>`).join("")}</section>`).join("");
  const w=window.open("","_blank");if(!w)return showToast("Popup blocked");
- w.document.write(`<html><head><title>${escapeHTML(test.title)}</title><style>body{font-family:sans-serif;padding:28px;color:#222}header{border-bottom:2px solid #6d28d9;margin-bottom:20px}section{break-inside:avoid;margin:18px 0;line-height:1.6}section div{margin-left:20px}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"></head><body><header><h1>${escapeHTML(test.title)}</h1><p>${escapeHTML(profile.className)} · ${escapeHTML(test.chapter||"")}</p></header>${body}<p>Answer key intentionally excluded.</p></body></html>`);w.document.close();w.print();
+ w.document.write(`<html><head><title>${escapeHTML(test.title)}</title><style>body{font-family:sans-serif;padding:28px;color:#222}header{border-bottom:2px solid #6d28d9;margin-bottom:20px}section{break-inside:avoid;margin:18px 0;line-height:1.6}section div{margin-left:20px}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"></head><body><header><h1>${escapeHTML(test.title)}</h1><p>${escapeHTML(profile.className)} · ${escapeHTML(test.chapter||"")}</p></header>${body}<p>Answer key intentionally excluded.</p></body></html>`);w.document.close();w.print();
 }
 
 /* ---------- ASSIGNMENTS ---------- */
@@ -832,7 +855,7 @@ async function loadProgressAndLeaderboard(useCache=false,loadLeaderboard=true){
  document.querySelectorAll(".printBtn").forEach(b=>b.onclick=()=>{
   const a=mine.find(x=>x.id===b.dataset.id);
   const w=window.open("","_blank");if(!w)return showToast("Allow popups to print this result.");
-  w.document.write(`<html><head><title>${escapeHTML(a.testTitle)} - Result</title><style>body{font-family:sans-serif;padding:40px;text-align:center}h1{color:#4c1d95}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"></head><body><h2>Arpan Learning Suite</h2><h1>${escapeHTML(a.testTitle)}</h1><p>Student: ${escapeHTML(profile.name)} (${escapeHTML(profile.className)})</p><h1>${a.score} / ${a.total}</h1><p style="font-size:22px"><b>${a.percentage}%</b></p></body></html>`);
+  w.document.write(`<html><head><title>${escapeHTML(a.testTitle)} - Result</title><style>body{font-family:sans-serif;padding:40px;text-align:center}h1{color:#4c1d95}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"></head><body><h2>Arpan Learning Suite</h2><h1>${escapeHTML(a.testTitle)}</h1><p>Student: ${escapeHTML(profile.name)} (${escapeHTML(profile.className)})</p><h1>${a.score} / ${a.total}</h1><p style="font-size:22px"><b>${a.percentage}%</b></p></body></html>`);
   w.document.close();w.print();
  });
 
@@ -864,7 +887,7 @@ $("printReport").onclick=()=>{
  const avg=Math.round(reportAttempts.filter(a=>a.percentage!=null).reduce((s,a)=>s+a.percentage,0)/Math.max(1,reportAttempts.filter(a=>a.percentage!=null).length));
  const rows=x=>x.map(r=>`<tr><td>${escapeHTML(r.label)}</td><td>${r.pct}%</td></tr>`).join("");
  const history=reportAttempts.map(a=>`<tr><td>${escapeHTML(a.testTitle)}</td><td>${a.score??"—"}/${a.total??"—"} (${a.percentage??"—"}%)</td></tr>`).join("");
- const w=window.open("","_blank");if(!w)return showToast("Popup blocked");w.document.write(`<html><head><title>Progress Report</title><style>body{font-family:sans-serif;padding:35px;color:#222}h1,h2{color:#6d28d9}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"></head><body><h1>Arpan Learning Suite</h1><p>${escapeHTML(profile.name)} · ${escapeHTML(profile.className)}</p><h2>Overall Average: ${avg}%</h2><h2>Subjects</h2><table>${rows(reportSubjects)}</table><h2>Topics</h2><table>${rows(reportTopics)}</table><h2>Test History</h2><table>${history}</table></body></html>`);w.document.close();w.print();
+ const w=window.open("","_blank");if(!w)return showToast("Popup blocked");w.document.write(`<html><head><title>Progress Report</title><style>body{font-family:sans-serif;padding:35px;color:#222}h1,h2{color:#6d28d9}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #ddd}</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"></head><body><h1>Arpan Learning Suite</h1><p>${escapeHTML(profile.name)} · ${escapeHTML(profile.className)}</p><h2>Overall Average: ${avg}%</h2><h2>Subjects</h2><table>${rows(reportSubjects)}</table><h2>Topics</h2><table>${rows(reportTopics)}</table><h2>Test History</h2><table>${history}</table></body></html>`);w.document.close();w.print();
 };
 
 let currentPracticeQuestions=[];

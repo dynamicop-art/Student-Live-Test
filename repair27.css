@@ -1,0 +1,36 @@
+
+/* v27 profile card + color palette */
+html body.premium-student section.hero.topbar.hero-sketch-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;padding:14px!important;overflow:hidden!important}
+html body.premium-student .sketch-hero-row{display:grid!important;grid-template-columns:minmax(110px,32%) minmax(0,1fr)!important;gap:0!important;align-items:stretch!important;width:100%!important;min-width:0!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:24px!important;overflow:hidden!important;min-height:130px!important}
+html body.premium-student .sketch-photo-panel{width:100%!important;max-width:none!important;height:100%!important;min-height:130px!important;aspect-ratio:auto!important;border-radius:22px 0 0 22px!important;padding:0!important;display:block!important;overflow:hidden!important;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.08))!important;position:relative!important;clip-path:polygon(0 0,82% 0,100% 0,92% 26%,86% 50%,92% 76%,100% 100%,0 100%)!important}
+html body.premium-student .sketch-photo-panel:before,html body.premium-student .sketch-photo-panel:after{display:none!important}
+html body.premium-student .sketch-photo-panel #avatarBox{display:block!important;width:100%!important;height:100%!important;border-radius:inherit!important;overflow:hidden!important}
+html body.premium-student .sketch-photo-panel .avatar,html body.premium-student .sketch-photo-panel .avatar-placeholder{width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:0!important;display:grid!important;place-items:center!important;font-size:38px!important}
+html body.premium-student .sketch-photo-panel .avatar-placeholder{background:linear-gradient(135deg,rgba(219,234,254,.9),rgba(191,219,254,.86))!important;color:#183b68!important}
+html body.premium-student .sketch-photo-panel .online-dot{right:10px!important;bottom:10px!important}
+html body.premium-student .sketch-copy-panel{padding:18px 18px 18px 14px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important}
+html body.premium-student .sketch-copy-panel .brand-line{font-size:10px!important;letter-spacing:.18em!important;text-transform:uppercase!important;opacity:.96!important;margin-bottom:6px!important;white-space:normal!important}
+html body.premium-student .sketch-copy-panel h1{font-size:clamp(21px,4.8vw,34px)!important;line-height:1.14!important;margin:0 0 6px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body.premium-student .sketch-copy-panel #who{font-size:13px!important;line-height:1.42!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin:0!important}
+html body.premium-student .hero-subcopy{margin-top:10px;font-size:12px;color:rgba(255,255,255,.82)}
+html body.premium-student section.hero.topbar.hero-sketch-card>#logout{align-self:center!important;justify-self:end!important;min-width:88px!important;padding:10px 12px!important;border-radius:14px!important}
+@media(max-width:600px){html body.premium-student section.hero.topbar.hero-sketch-card{grid-template-columns:minmax(0,1fr)!important}html body.premium-student .sketch-hero-row{grid-template-columns:minmax(96px,34%) minmax(0,1fr)!important;min-height:120px!important}html body.premium-student .sketch-photo-panel{min-height:120px!important}html body.premium-student .sketch-copy-panel{padding:14px 14px 14px 10px!important}html body.premium-student .sketch-copy-panel .brand-line{font-size:8.5px!important}html body.premium-student .sketch-copy-panel h1{font-size:clamp(18px,5.6vw,24px)!important}html body.premium-student .sketch-copy-panel #who{font-size:11px!important}html body.premium-student .hero-subcopy{font-size:11px}html body.premium-student section.hero.topbar.hero-sketch-card>#logout{justify-self:start!important;margin-top:8px!important}}
+
+/* palette */
+.theme-card{display:flex;flex-direction:column;gap:12px}
+.theme-palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.theme-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;transition:.2s transform,.2s border-color,.2s box-shadow}
+.theme-choice:hover{transform:translateY(-2px);border-color:var(--primary)}
+.theme-choice.active{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.theme-choice .theme-swatch{width:30px;height:30px;border-radius:999px;background:linear-gradient(135deg,var(--sw1),var(--sw2));box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 6px 16px rgba(0,0,0,.12);flex:0 0 30px}
+
+/* skins */
+html[data-skin="violet"]:root{--primary:#6d28d9;--primary-dark:#4c1d95;--primary-soft:#efe8fd;--accent:#f59e0b;--accent-soft:#fef3e2;--teal:#0891b2;}
+html[data-skin="ocean"]:root{--primary:#2563eb;--primary-dark:#1d4ed8;--primary-soft:#e8f0ff;--accent:#06b6d4;--accent-soft:#e6fbff;--teal:#0f766e;}
+html[data-skin="emerald"]:root{--primary:#0f766e;--primary-dark:#115e59;--primary-soft:#e7fbf6;--accent:#22c55e;--accent-soft:#e8fce9;--teal:#0891b2;}
+html[data-skin="rose"]:root{--primary:#db2777;--primary-dark:#9d174d;--primary-soft:#fde8f1;--accent:#f97316;--accent-soft:#fff2e7;--teal:#2563eb;}
+html[data-skin="sunset"]:root{--primary:#ea580c;--primary-dark:#c2410c;--primary-soft:#fff0e8;--accent:#f59e0b;--accent-soft:#fff6dd;--teal:#7c3aed;}
+html[data-skin="indigo"]:root{--primary:#4338ca;--primary-dark:#312e81;--primary-soft:#ebe9ff;--accent:#7c3aed;--accent-soft:#f4e8ff;--teal:#0ea5e9;}
+html[data-skin="cocoa"]:root{--primary:#7c5a3c;--primary-dark:#5b422d;--primary-soft:#f7efe7;--accent:#14b8a6;--accent-soft:#defaf6;--teal:#2563eb;}
+html[data-skin] body{background:radial-gradient(circle at 10% -5%,color-mix(in srgb,var(--primary) 12%,transparent),transparent 32%),radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 28%),radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--teal) 8%,transparent),transparent 40%),var(--bg)}
+html[data-skin] .hero{background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--accent) 36%,transparent),transparent 40%),linear-gradient(125deg,color-mix(in srgb,var(--primary-dark) 82%,#0f172a) 0%,var(--primary-dark) 24%,var(--primary) 70%,var(--teal) 122%)}
