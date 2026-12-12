@@ -25,11 +25,11 @@
   section.hero.topbar .learn-symbol{display:none!important} section.hero.topbar .star,section.hero.topbar .sparkle-sweep{display:block!important}
 }
 @media(max-width:370px){section.hero.topbar{grid-template-columns:minmax(0,1fr) 62px!important;padding:56px 11px 13px!important;gap:6px!important}section.hero.topbar .profile-orbit{width:52px!important;height:52px!important;flex-basis:52px!important}section.hero.topbar .profile-orbit .avatar,section.hero.topbar .profile-orbit .avatar-placeholder{width:44px!important;height:44px!important}section.hero.topbar h1{font-size:17px!important}section.hero.topbar p#who{font-size:9.5px!important}section.hero.topbar>button#logout{min-width:62px!important;padding:8px 6px!important;font-size:10px!important}}
-</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"></head>
+</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"><link rel="stylesheet" href="dashboard28.css?v=28"><link rel="stylesheet" href="design29.css?v=29"></head>
 <body>
 <div class="fab-row"><button id="soundBtn" class="sound-fab" type="button" title="Toggle sound">🔇</button><button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button></div>
 <div class="wrap">
-<section class="hero topbar hero-sketch-card">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="portraitWave" clipPathUnits="objectBoundingBox"><path d="M0 0 H1 C1 .40 .72 .62 .82 1 H0 Z"/></clipPath></defs></svg><section class="hero topbar hero-sketch-card">
   <div class="avatar-row sketch-hero-row">
     <span class="profile-orbit sketch-photo-panel" id="profileEffect" role="button" tabindex="0" aria-label="Change profile picture" title="Change profile picture">
       <span id="avatarBox"></span>
@@ -241,10 +241,10 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 
 <script src="premium-shell.js?v=11"></script><script src="studio.js?v=18"></script>
 <script type="module">
-import {initStudentLabs} from "./lab-manager.js?v=26";
+import {initStudentLabs} from "./lab-manager.js?v=29";
 import {initStudyDesk, updateDeadlines} from "./study-desk.js";
 import {initLearningWorld} from "./learning-world.js";
-import {initLearningPlus,compressAvatar} from "./learning-plus.js?v=26";
+import {initLearningPlus,compressAvatar} from "./learning-plus.js?v=28";
 let confettiBurst=()=>{},playChime=()=>{},toast=()=>{},isSoundOn=()=>false,setSoundOn=()=>{},mountBlobs=()=>{},mountCardTilt=()=>{},mountButtonRipples=()=>{},mountHeroSparkle=()=>{};
 try{const fx=await import("./effects.js?v=9.0-stable");({confettiBurst,playChime,toast,isSoundOn,setSoundOn,mountBlobs,mountCardTilt,mountButtonRipples,mountHeroSparkle}=fx);mountBlobs();mountHeroSparkle();mountCardTilt();mountButtonRipples();}catch(e){console.warn("Optional effects unavailable",e);}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
@@ -266,7 +266,7 @@ updateNetworkBadge();window.addEventListener('online',updateNetworkBadge);window
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installAppBtn').classList.remove('hidden');});
 window.addEventListener('appinstalled',()=>{$('installAppBtn').classList.add('hidden');deferredInstallPrompt=null;showToast('✅ App installed');});
 $('installAppBtn').onclick=async()=>{if(!deferredInstallPrompt)return showToast('Install option browser menu-তে পাওয়া যেতে পারে।');deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installAppBtn').classList.add('hidden');};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=27').catch(e=>console.warn('Service worker unavailable',e)));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=29').catch(e=>console.warn('Service worker unavailable',e)));
 window.addEventListener('unhandledrejection',e=>{console.error('Unhandled app error',e.reason);if(!String(e.reason||'').includes('permission'))showToast('একটি operation complete হয়নি—আবার চেষ্টা করো।');});
 
 function consumeSharedPracticeImport(){
@@ -285,7 +285,7 @@ const COLOR_THEMES=[
  {id:"indigo",name:"Royal Indigo",swatch:["#4338ca","#7c3aed"]},
  {id:"cocoa",name:"Cocoa Mint",swatch:["#7c5a3c","#14b8a6"]}
 ];
-function applyColorTheme(themeId){const chosen=COLOR_THEMES.find(t=>t.id===themeId)||COLOR_THEMES[0];document.documentElement.setAttribute('data-skin',chosen.id);try{localStorage.setItem('studentColorTheme',chosen.id);}catch(e){}const msg=$("themeSkinMsg");if(msg)msg.textContent='Current theme: '+chosen.name;const meta=document.querySelector('meta[name="theme-color"]');const dark=document.documentElement.getAttribute("data-theme")==="dark";if(meta){meta.content=dark?chosen.swatch[0]:chosen.swatch[0];}document.querySelectorAll('#themePalette .theme-choice').forEach(btn=>btn.classList.toggle('active',btn.dataset.theme===chosen.id));}
+function applyColorTheme(themeId){const chosen=COLOR_THEMES.find(t=>t.id===themeId)||COLOR_THEMES[0];document.documentElement.setAttribute('data-skin',chosen.id);const colors={violet:['#6d28d9','#4c1d95','#c4a5ff'],ocean:['#2563eb','#153e91','#a5c8ff'],emerald:['#08796b','#07564c','#80e3c8'],rose:['#be185d','#831843','#ffafce'],sunset:['#b94a09','#80360b','#ffcc93'],indigo:['#4338ca','#312e81','#b9baff'],cocoa:['#795436','#503623','#e6c3a3']};const c=colors[chosen.id];['primary','dark','light'].forEach((k,i)=>document.documentElement.style.setProperty('--skin-'+k,c[i]));try{localStorage.setItem('studentColorTheme',chosen.id);}catch(e){}const msg=$("themeSkinMsg");if(msg)msg.textContent='Current theme: '+chosen.name;const meta=document.querySelector('meta[name="theme-color"]');const dark=document.documentElement.getAttribute("data-theme")==="dark";if(meta){meta.content=dark?chosen.swatch[0]:chosen.swatch[0];}document.querySelectorAll('#themePalette .theme-choice').forEach(btn=>{btn.classList.toggle('active',btn.dataset.theme===chosen.id);btn.setAttribute('aria-selected',String(btn.dataset.theme===chosen.id));});}
 function renderThemePalette(){const host=$("themePalette");if(!host)return;host.innerHTML='';for(const item of COLOR_THEMES){const b=document.createElement('button');b.type='button';b.className='theme-choice';b.dataset.theme=item.id;b.setAttribute('role','option');b.setAttribute('aria-label',item.name);b.innerHTML=`<span class="theme-swatch" style="--sw1:${item.swatch[0]};--sw2:${item.swatch[1]}"></span><span>${item.name}</span>`;b.onclick=()=>applyColorTheme(item.id);host.append(b);}applyColorTheme(document.documentElement.getAttribute('data-skin')||'violet');}
 function applyThemeBtn(){const dark=document.documentElement.getAttribute("data-theme")==="dark";$("themeBtn").textContent=dark?"☀️":"🌙";const meta=document.querySelector('meta[name="theme-color"]');const active=COLOR_THEMES.find(t=>t.id===(document.documentElement.getAttribute('data-skin')||'violet'))||COLOR_THEMES[0];if(meta)meta.content=dark?active.swatch[0]:active.swatch[0];}
 applyThemeBtn();renderThemePalette();
@@ -998,4 +998,4 @@ function listenMyDoubts(){
   $("myDoubts").innerHTML=items.map(x=>`<div class="doubt-item"><div class="topbar"><span class="pill">${escapeHTML(subjectName(x.subjectId))}</span><span class="${x.status==='open'?'status-open':'status-answered'}">${x.status==='open'?'⏳ Waiting':'✅ Answered'}</span></div><p class="doubt-q">${escapeHTML(x.question)}</p>${x.answer?`<div class="doubt-a">${escapeHTML(x.answer)}</div>`:""}</div>`).join("")||"<p class='muted'>এখনো কোনো doubt পাঠাওনি।</p>";
  });
 }
-</script><script src="vivid-motion.js?v=13"></script><script src="playful.js?v=14"></script><script src="space-mission.js?v=15"></script><script src="little-lab.js?v=16"></script><script src="organize.js?v=22"></script><script src="app21.js?v=21"></script></body></html>
+</script><script src="vivid-motion.js?v=13"></script><script src="playful.js?v=14"></script><script src="space-mission.js?v=15"></script><script src="little-lab.js?v=16"></script><script src="organize.js?v=22"></script><script src="app21.js?v=29"></script><script src="dashboard28.js?v=29"></script></body></html>

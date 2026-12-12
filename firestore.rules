@@ -29,7 +29,7 @@ service cloud.firestore {
       function validAvatar(){
         return !('avatarData' in request.resource.data.diff(resource.data).affectedKeys())
           || (request.resource.data.avatarData is string
-              && request.resource.data.avatarData.size() < 210000
+              && request.resource.data.avatarData.size() <= 340000
               && (request.resource.data.avatarData == "" || request.resource.data.avatarData.matches('^data:image/.*')));
       }
       function validBookmarks(){

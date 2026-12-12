@@ -1,0 +1,6 @@
+V28 Dashboard and appearance update, based on V27 (V26 lab repair retained).
+Upload all files to the existing GitHub Pages repository after backup.
+Color preferences use localStorage; no Firebase rule changes needed for themes.
+For larger profile pictures only: update the existing users avatarData size check from < 210000 to <= 340000, as in firestore.rules. Preserve any other custom deployed rules. Shared leaderboard photo limit stays unchanged.
+Original image input max 10 MB; compressed avatar data URL cap 340000 characters. Not original file size.
+Testing: isolated Chromium 390x844 dashboard, seven header palettes in light/dark, photo/text bounding boxes and JS syntax. Live authenticated Firebase and full application regression not tested.
