@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D Geometry Studio · Class 12</title>
+<style>
+:root{--bg:#f5f3ff;--card:#ffffff;--ink:#211c38;--muted:#6b6780;--primary:#6d28d9;--primary2:#8b5cf6;--line:#e6defc;--soft:#f3efff;--good:#15803d;--warn:#b45309;--bad:#b91c1c;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f7f5ff,#efeafe 60%,#f9f7ff);color:var(--ink)}
+button,input,select{font:inherit}
+body{display:flex;justify-content:center}
+.app{width:min(100vw,430px);min-height:100svh;display:flex;flex-direction:column;}
+.top{padding:16px 16px 10px;position:sticky;top:0;background:rgba(247,245,255,.92);backdrop-filter:blur(8px);z-index:5}
+.top small{display:block;color:var(--primary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.top h1{margin:4px 0 4px;font-size:1.35rem;line-height:1.15}
+.top p{margin:0;color:var(--muted);font-size:.92rem}
+.tabbar{display:flex;gap:8px;overflow:auto;padding:10px 16px 0;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(109,40,217,.07)}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-color:transparent}
+.main{flex:1;padding:12px 16px 92px}
+.panel{display:none;animation:fade .18s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 35px rgba(109,40,217,.08)}
+.card + .card{margin-top:12px}
+.h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.h2 h2{margin:0;font-size:1.05rem}
+.badge{background:var(--soft);color:var(--primary);padding:6px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:350px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;font-weight:700;margin:0 0 10px}
+label .sub{display:block;font-size:.77rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+input[type=number],select,input[type=text]{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;color:var(--ink)}
+input[type=range]{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button.primary, .navbtn{border:0;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(109,40,217,.24)}
+button.ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer}
+.status{min-height:26px;font-weight:800;margin-top:10px}
+.status.good{color:var(--good)} .status.warn{color:var(--warn)} .status.bad{color:var(--bad)}
+.metric{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.metric .mini{background:var(--soft);padding:12px;border-radius:16px;border:1px solid var(--line)}
+.metric .mini strong{display:block;font-size:1.05rem;color:var(--primary)}
+svg,canvas{width:100%;display:block;background:#fbfaff;border:1px solid var(--line);border-radius:18px;margin:8px 0 6px}
+.footerNav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100vw,430px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:8px;z-index:6}
+.footerNav .navbtn{flex:1;padding:11px 8px;font-size:.86rem;box-shadow:none}
+.footerNav .navbtn.inactive{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.small{font-size:.82rem;color:var(--muted)}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choiceGrid button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer}
+.choiceGrid button:hover{border-color:var(--primary2)}
+.progressLine{height:10px;background:#ece7fb;border-radius:999px;overflow:hidden;margin-top:10px}
+.progressLine span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));width:0%}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#faf7ff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:.92rem;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <small>Mathematics Lab</small>
+    <h1>3D Geometry Studio · Class 12</h1>
+    <p>Compact 9:16 layout — scroll কম, mobile-first শেখা।</p>
+  </header>
+
+<div class="tabbar">
+  <button class="tab active" data-panel="explore">🧭 Explore</button>
+  <button class="tab" data-panel="relation">📏 Relation</button>
+  <button class="tab" data-panel="challenge">📝 Challenge</button>
+</div>
+<main class="main">
+<section class="panel active" id="explore">
+  <div class="card">
+    <div class="h2"><h2>3D Vector & Line Explorer</h2><span class="badge">Drag-friendly</span></div>
+    <p class="p">Point A ও B বদলাও। নিচের mini-canvas-এ line AB এবং axes দেখো।</p>
+    <div class="grid2" id="coords"></div>
+    <div class="grid2">
+      <label><span class="sub">Yaw</span><input id="yaw" type="range" min="-180" max="180" value="30"></label>
+      <label><span class="sub">Pitch</span><input id="pitch" type="range" min="-90" max="90" value="25"></label>
+    </div>
+    <canvas id="canvas" width="360" height="260" style="touch-action:none" aria-label="Rotatable 3D axes and line AB"></canvas>
+    <div class="metric"><div class="mini"><span class="small">Vector AB</span><strong id="resultMini">(0,0,0)</strong></div><div class="mini"><span class="small">|AB|</span><strong id="lenMini">0</strong></div></div>
+    <div id="result" class="status"></div>
+    <div class="code" id="equation"></div>
+    <div class="actions"><button class="ghost" onclick="showPanel('relation')">Next →</button></div>
+  </div>
+</section>
+<section class="panel" id="relation">
+  <div class="card">
+    <div class="h2"><h2>Angle & Shortest Distance</h2><span class="badge">Line 2</span></div>
+    <p class="p">Line 1 হলো A + t(B−A). Line 2 এর জন্য C point এবং D direction set করো।</p>
+    <div class="grid2" id="other"></div>
+    <div id="relation" class="status"></div>
+    <p class="small">Skew lines: distance = |(C−A)·(u×v)| / |u×v|</p>
+    <div class="actions"><button class="ghost" onclick="showPanel('challenge')">Next →</button></div>
+  </div>
+</section>
+<section class="panel" id="challenge">
+  <div class="card">
+    <div class="h2"><h2>Exam Challenge</h2><span class="badge" id="qno">Q1</span></div>
+    <p class="p" id="q"></p>
+    <label><span class="sub">Numeric answer</span><input id="answer" type="number" step="any"></label>
+    <div class="actions"><button class="primary" id="check">Check</button><button class="ghost" id="next">Next</button><button class="ghost" onclick="showPanel('explore')">Back ↺</button></div>
+    <div id="feedback" class="status"></div>
+  </div>
+</section>
+</main>
+<div class="footerNav">
+  <button class="navbtn" data-nav="explore">Explore</button>
+  <button class="navbtn inactive" data-nav="relation">Relation</button>
+  <button class="navbtn inactive" data-nav="challenge">Challenge</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.panel===id));document.querySelectorAll('.footerNav .navbtn').forEach(b=>b.classList.toggle('inactive',b.dataset.nav!==id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));document.querySelectorAll('.footerNav .navbtn').forEach(b=>b.onclick=()=>showPanel(b.dataset.nav));
+const defaults={A:[0,0,0],B:[3,4,0],C:[0,0,2],D:[0,1,0]};
+for(const [key,arr] of Object.entries(defaults)){let root=(key==='A'||key==='B')?$('coords'):$('other');for(let j=0;j<3;j++){let label=document.createElement('label');label.innerHTML='<span class="sub">'+key+' '+['x','y','z'][j]+'</span>';let input=document.createElement('input');input.type='number';input.min=-10;input.max=10;input.step=1;input.value=arr[j];input.id=key+j;input.oninput=draw;label.append(input);root.append(label);}}
+const get=k=>[0,1,2].map(i=>Math.max(-10,Math.min(10,+$(k+i).value||0))),sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>Math.hypot(...a),fmt=n=>Number(n.toFixed(4)),vec=a=>'('+a.map(fmt).join(', ')+')';
+let c=$('canvas'),ctx=c.getContext('2d');let yaw=30,pitch=25;let dragging=false,lastX=0,lastY=0;
+function pr([x,y,z]){let Y1=y*Math.cos(yaw)-x*Math.sin(yaw),X1=y*Math.sin(yaw)+x*Math.cos(yaw);let Z1=z*Math.cos(pitch)-Y1*Math.sin(pitch),Y2=z*Math.sin(pitch)+Y1*Math.cos(pitch);return [180+X1*12,130-Z1*12];}
+function line(a,b,color,w=2){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=w;ctx.moveTo(...pr(a));ctx.lineTo(...pr(b));ctx.stroke();}
+function point(p,label,color){let [x,y]=pr(p);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.fillStyle=color;ctx.fillText(label,x+6,y-6);} 
+function draw(){const A=get('A'),B=get('B'),C=get('C'),D=get('D');const u=sub(B,A),v=D,U=norm(u),V=norm(v);yaw=+$('yaw').value*Math.PI/180;pitch=+$('pitch').value*Math.PI/180;ctx.clearRect(0,0,c.width,c.height);ctx.font='12px system-ui';[[1,0,0],[0,1,0],[0,0,1]].forEach((a,i)=>{let color=['#ef4444','#16a34a','#2563eb'][i];line(mul(a,-8),mul(a,8),color,1.5);point(mul(a,8),['X','Y','Z'][i],color);});if(U){let a=mul(u,8/U);line(sub(A,a),add(A,a),'#7c3aed',3);}if(V){let a=mul(v,8/V);line(sub(C,a),add(C,a),'#d97706',3);}point(A,'A','#111827');point(B,'B','#111827');point(C,'C','#92400e');$('resultMini').textContent=vec(u);$('lenMini').textContent=fmt(U);$('result').className='status good';$('result').textContent='Direction ratios of AB = '+vec(u);$('equation').textContent='Line AB: r = '+vec(A)+' + λ'+vec(u);
+const uxv=cross(u,v),nu=norm(uxv), rel=$('relation');rel.className='status'; if(!U||!V){rel.textContent='Both lines need non-zero direction vectors.';rel.classList.add('bad');return;} let cos=dot(u,v)/(U*V);cos=Math.max(-1,Math.min(1,cos));let angle=Math.acos(Math.abs(cos))*180/Math.PI;let dist;if(nu<1e-9){dist=norm(cross(sub(C,A),u))/U;rel.textContent='Parallel or coincident lines. Angle = '+fmt(angle)+'°, Distance = '+fmt(dist);rel.classList.add('warn');}else{dist=Math.abs(dot(sub(C,A),uxv))/nu;rel.textContent='Skew / intersecting check: Angle = '+fmt(angle)+'°, Shortest distance = '+fmt(dist);rel.classList.add('good');}}
+['yaw','pitch'].forEach(id=>$(id).oninput=draw);
+c.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!dragging)return;let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;let yawDeg=+$('yaw').value+dx*.6,pitchDeg=+$('pitch').value-dy*.5;$('yaw').value=Math.max(-180,Math.min(180,yawDeg));$('pitch').value=Math.max(-90,Math.min(90,pitchDeg));draw();});c.addEventListener('pointerup',()=>dragging=false);c.addEventListener('pointercancel',()=>dragging=false);
+draw();
+const challenges=[
+  ['Find the distance between A(0,0,0) and B(1,2,2).',3],
+  ['If a line has direction ratios (2,3,6), find |d| = √(2²+3²+6²).',7],
+  ['Angle between parallel lines is কত degree?',0],
+  ['Distance between P(0,0,0) and Q(0,0,5).',5],
+  ['For vector (3,4,12), find magnitude.',13]
+];
+let qi=0;function setQ(){$('q').textContent=challenges[qi][0];$('answer').value='';$('feedback').textContent='';$('feedback').className='status';$('qno').textContent='Q'+(qi+1);} $('next').onclick=()=>{qi=(qi+1)%challenges.length;setQ();}; $('check').onclick=()=>{let v=+$('answer').value, ans=challenges[qi][1];let ok=Math.abs(v-ans)<1e-6;let f=$('feedback');f.className='status '+(ok?'good':'bad');f.textContent=ok?'✓ Correct!':'ঠিক উত্তর: '+ans;}; setQ();
+</script></body></html>

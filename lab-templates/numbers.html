@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number System Explorer · Class 9</title>
+<style>
+:root{--bg:#f5f3ff;--card:#ffffff;--ink:#211c38;--muted:#6b6780;--primary:#6d28d9;--primary2:#8b5cf6;--line:#e6defc;--soft:#f3efff;--good:#15803d;--warn:#b45309;--bad:#b91c1c;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f7f5ff,#efeafe 60%,#f9f7ff);color:var(--ink)}
+button,input,select{font:inherit}
+body{display:flex;justify-content:center}
+.app{width:min(100vw,430px);min-height:100svh;display:flex;flex-direction:column;}
+.top{padding:16px 16px 10px;position:sticky;top:0;background:rgba(247,245,255,.92);backdrop-filter:blur(8px);z-index:5}
+.top small{display:block;color:var(--primary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.top h1{margin:4px 0 4px;font-size:1.35rem;line-height:1.15}
+.top p{margin:0;color:var(--muted);font-size:.92rem}
+.tabbar{display:flex;gap:8px;overflow:auto;padding:10px 16px 0;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(109,40,217,.07)}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-color:transparent}
+.main{flex:1;padding:12px 16px 92px}
+.panel{display:none;animation:fade .18s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 35px rgba(109,40,217,.08)}
+.card + .card{margin-top:12px}
+.h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.h2 h2{margin:0;font-size:1.05rem}
+.badge{background:var(--soft);color:var(--primary);padding:6px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:350px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;font-weight:700;margin:0 0 10px}
+label .sub{display:block;font-size:.77rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+input[type=number],select,input[type=text]{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;color:var(--ink)}
+input[type=range]{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button.primary, .navbtn{border:0;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(109,40,217,.24)}
+button.ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer}
+.status{min-height:26px;font-weight:800;margin-top:10px}
+.status.good{color:var(--good)} .status.warn{color:var(--warn)} .status.bad{color:var(--bad)}
+.metric{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.metric .mini{background:var(--soft);padding:12px;border-radius:16px;border:1px solid var(--line)}
+.metric .mini strong{display:block;font-size:1.05rem;color:var(--primary)}
+svg,canvas{width:100%;display:block;background:#fbfaff;border:1px solid var(--line);border-radius:18px;margin:8px 0 6px}
+.footerNav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100vw,430px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:8px;z-index:6}
+.footerNav .navbtn{flex:1;padding:11px 8px;font-size:.86rem;box-shadow:none}
+.footerNav .navbtn.inactive{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.small{font-size:.82rem;color:var(--muted)}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choiceGrid button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer}
+.choiceGrid button:hover{border-color:var(--primary2)}
+.progressLine{height:10px;background:#ece7fb;border-radius:999px;overflow:hidden;margin-top:10px}
+.progressLine span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));width:0%}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#faf7ff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:.92rem;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <small>Mathematics Lab</small>
+    <h1>Number System Explorer · Class 9</h1>
+    <p>Compact 9:16 layout — scroll কম, mobile-first শেখা।</p>
+  </header>
+
+<div class="tabbar">
+  <button class="tab active" data-panel="line">📍 Line</button>
+  <button class="tab" data-panel="classify">🧩 Classify</button>
+  <button class="tab" data-panel="decimal">🔁 Decimal</button>
+  <button class="tab" data-panel="root">📐 √n</button>
+</div>
+<main class="main">
+<section class="panel active" id="line">
+  <div class="card">
+    <div class="h2"><h2>Interactive Number Line</h2><span class="badge" id="lineBadge">x = 0</span></div>
+    <p class="p">Slider নাড়িয়ে rational number-এর position দেখো।</p>
+    <label><span class="sub">Number</span><input id="n" type="range" min="-5" max="5" step="0.25" value="0"></label>
+    <svg viewBox="0 0 360 100"><g id="ticks"></g><circle id="point" cy="48" r="7" fill="#7c3aed"></circle></svg>
+    <p class="small">প্রতিটি rational number-এর number line-এ নির্দিষ্ট position আছে।</p>
+    <div class="actions"><button class="ghost" onclick="showPanel('classify')">Next →</button></div>
+  </div>
+</section>
+<section class="panel" id="classify">
+  <div class="card">
+    <div class="h2"><h2>Classification Game</h2><span class="badge" id="classScore">Solved 0</span></div>
+    <p class="p">সবচেয়ে ছোট প্রযোজ্য set নির্বাচন করো। (Natural = 1,2,3…)</p>
+    <div class="code" id="q"></div>
+    <div class="choiceGrid" id="choices"></div>
+    <div id="feedback" class="status"></div>
+    <div class="actions"><button class="ghost" id="next">Next Question</button></div>
+  </div>
+</section>
+<section class="panel" id="decimal">
+  <div class="card">
+    <div class="h2"><h2>Decimal Expansion</h2><span class="badge">p/q</span></div>
+    <div class="grid2">
+      <label><span class="sub">Numerator</span><input id="p" type="number" min="-100" max="100" value="1"></label>
+      <label><span class="sub">Denominator</span><input id="d" type="number" min="1" max="100" value="3"></label>
+    </div>
+    <div class="actions"><button class="primary" id="decimalBtn">Expand</button><button class="ghost" onclick="showPanel('root')">Next →</button></div>
+    <div id="dec" class="status"></div>
+    <p class="small">Parentheses মানে repeating digits.</p>
+  </div>
+</section>
+<section class="panel" id="root">
+  <div class="card">
+    <div class="h2"><h2>Square Root Visual</h2><span class="badge" id="rootBadge">√2</span></div>
+    <p class="p">n বদলালে hypotenuse কীভাবে √n হয় সেটা দেখো।</p>
+    <label><span class="sub">Choose n</span><input id="root" type="range" min="1" max="16" value="2"></label>
+    <svg viewBox="0 0 360 180"><path id="triangle" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"></path><text id="hyp" x="135" y="65" fill="#4c1d95"></text><text x="45" y="155" fill="#4c1d95">√n</text><text id="vertical" y="105" fill="#4c1d95">1</text></svg>
+    <div id="rootText" class="status"></div>
+    <div class="actions"><button class="ghost" onclick="showPanel('line')">Back to Start ↺</button></div>
+  </div>
+</section>
+</main>
+<div class="footerNav">
+  <button class="navbtn" data-nav="line">Line</button>
+  <button class="navbtn inactive" data-nav="classify">Classify</button>
+  <button class="navbtn inactive" data-nav="decimal">Decimal</button>
+  <button class="navbtn inactive" data-nav="root">√n</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.panel===id));document.querySelectorAll('.footerNav .navbtn').forEach(b=>b.classList.toggle('inactive',b.dataset.nav!==id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));document.querySelectorAll('.footerNav .navbtn').forEach(b=>b.onclick=()=>showPanel(b.dataset.nav));
+for(let i=-5;i<=5;i++)$('ticks').insertAdjacentHTML('beforeend',`<path d="M${180+i*30} 40v16" stroke="#4c1d95"/><text x="${180+i*30}" y="78" text-anchor="middle" font-size="11" fill="#3b0764">${i}</text>`);$('ticks').insertAdjacentHTML('afterbegin','<path d="M20 48H340" stroke="#4c1d95"/>');
+function line(){let n=+$('n').value;$('point').setAttribute('cx',180+n*30);$('lineBadge').textContent='x = '+n;}$('n').oninput=line;line();
+const sets=['Natural','Whole','Integer','Rational','Irrational'],qs=[['7',0,'Positive counting number'],['0',1,'Zero is whole, not natural in this convention'],['−8',2,'Negative integer'],['3/7',3,'Ratio of integers'],['√2',4,'Non-perfect-square root'],['√49',0,'√49 = 7'],['0.333…',3,'Repeating decimal = 1/3'],['π',4,'Non-terminating non-repeating decimal']];
+let i=0,s=0,done=false;
+for(let j=0;j<sets.length;j++){let b=document.createElement('button');b.textContent=sets[j];b.onclick=()=>{if(done)return;let ok=j===qs[i][1];let f=$('feedback');f.className='status';f.textContent=(ok?'✓ ':'Hint: ')+qs[i][2];f.classList.add(ok?'good':'warn');if(ok){done=true;s++;$('classScore').textContent='Solved '+s;}};$('choices').append(b);}
+function question(){$('q').textContent=qs[i][0];$('feedback').textContent='';$('feedback').className='status';done=false;}
+$('next').onclick=()=>{i=(i+1)%qs.length;question();};question();
+$('decimalBtn').onclick=()=>{let p=+$('p').value,d=+$('d').value;const out=$('dec');out.className='status';if(!Number.isInteger(p)||!Number.isInteger(d)||d<1||d>100||Math.abs(p)>100){out.textContent='Valid integer numerator and positive denominator required';out.classList.add('bad');return;}let x=Math.abs(p),r=x%d,head=(p<0?'-':'')+Math.floor(x/d),digits='',seen=new Map();while(r&&!seen.has(r)){seen.set(r,digits.length);r*=10;digits+=Math.floor(r/d);r%=d;}out.textContent=r?head+'.'+digits.slice(0,seen.get(r))+'('+digits.slice(seen.get(r))+') — rational, recurring':head+(digits?'.'+digits:'')+' — rational, terminating';out.classList.add('good');};
+function rootDraw(){let n=+$('root').value;let b=Math.sqrt(Math.max(0,n-1))*50;$('triangle').setAttribute('d',`M50 150 L${50+b} 150 L${50+b} 100 Z`);$('hyp').textContent='√'+n;$('hyp').setAttribute('x',80+b/2);$('vertical').setAttribute('x',56+b);$('rootText').textContent='কারণ (√(n−1))² + 1² = n, তাই hypotenuse = √'+n;$('rootBadge').textContent='√'+n;}
+$('root').oninput=rootDraw;rootDraw();
+</script></body></html>

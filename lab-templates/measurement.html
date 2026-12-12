@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Measurement Kingdom · Class 5</title>
+<style>
+:root{--bg:#f5f3ff;--card:#ffffff;--ink:#211c38;--muted:#6b6780;--primary:#6d28d9;--primary2:#8b5cf6;--line:#e6defc;--soft:#f3efff;--good:#15803d;--warn:#b45309;--bad:#b91c1c;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#f7f5ff,#efeafe 60%,#f9f7ff);color:var(--ink)}
+button,input,select{font:inherit}
+body{display:flex;justify-content:center}
+.app{width:min(100vw,430px);min-height:100svh;display:flex;flex-direction:column;}
+.top{padding:16px 16px 10px;position:sticky;top:0;background:rgba(247,245,255,.92);backdrop-filter:blur(8px);z-index:5}
+.top small{display:block;color:var(--primary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.top h1{margin:4px 0 4px;font-size:1.35rem;line-height:1.15}
+.top p{margin:0;color:var(--muted);font-size:.92rem}
+.tabbar{display:flex;gap:8px;overflow:auto;padding:10px 16px 0;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(109,40,217,.07)}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-color:transparent}
+.main{flex:1;padding:12px 16px 92px}
+.panel{display:none;animation:fade .18s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 35px rgba(109,40,217,.08)}
+.card + .card{margin-top:12px}
+.h2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.h2 h2{margin:0;font-size:1.05rem}
+.badge{background:var(--soft);color:var(--primary);padding:6px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:350px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:.9rem;font-weight:700;margin:0 0 10px}
+label .sub{display:block;font-size:.77rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+input[type=number],select,input[type=text]{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;color:var(--ink)}
+input[type=range]{width:100%}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button.primary, .navbtn{border:0;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(109,40,217,.24)}
+button.ghost{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer}
+.status{min-height:26px;font-weight:800;margin-top:10px}
+.status.good{color:var(--good)} .status.warn{color:var(--warn)} .status.bad{color:var(--bad)}
+.metric{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.metric .mini{background:var(--soft);padding:12px;border-radius:16px;border:1px solid var(--line)}
+.metric .mini strong{display:block;font-size:1.05rem;color:var(--primary)}
+svg,canvas{width:100%;display:block;background:#fbfaff;border:1px solid var(--line);border-radius:18px;margin:8px 0 6px}
+.footerNav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100vw,430px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:8px;z-index:6}
+.footerNav .navbtn{flex:1;padding:11px 8px;font-size:.86rem;box-shadow:none}
+.footerNav .navbtn.inactive{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.small{font-size:.82rem;color:var(--muted)}
+.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choiceGrid button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer}
+.choiceGrid button:hover{border-color:var(--primary2)}
+.progressLine{height:10px;background:#ece7fb;border-radius:999px;overflow:hidden;margin-top:10px}
+.progressLine span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));width:0%}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#faf7ff;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:.92rem;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <small>Mathematics Lab</small>
+    <h1>Measurement Kingdom · Class 5</h1>
+    <p>Compact 9:16 layout — scroll কম, mobile-first শেখা।</p>
+  </header>
+
+<div class="tabbar" id="tabsTop">
+  <button class="tab active" data-panel="balance">⚖️ Balance</button>
+  <button class="tab" data-panel="liquid">🧪 Liquid</button>
+  <button class="tab" data-panel="convert">🔁 Convert</button>
+</div>
+<main class="main">
+  <section class="panel active" id="balance">
+    <div class="card">
+      <div class="h2"><h2>Balance Challenge</h2><span class="badge">Hands-on</span></div>
+      <p class="p">বাম পাশের target weight-এর সমান করতে ডান পাশে weight pieces যোগ করো।</p>
+      <label><span class="sub">Target weight</span><select id="target"><option value="1000">1 g</option><option value="5000">5 g</option><option value="2500000">2.5 kg</option><option value="1000000">1 kg</option></select></label>
+      <svg viewBox="0 0 360 180"><path d="M180 70L145 155H215Z" fill="#c4b5fd"/><g id="beam"><path d="M50 70H310" stroke="#4c1d95" stroke-width="7"/><path d="M50 70L20 125H80Z M310 70L280 125H340Z" stroke="#4c1d95" fill="#ede9fe"/><text x="50" y="116" text-anchor="middle" id="left" font-size="12" fill="#3b0764"></text><text x="310" y="116" text-anchor="middle" id="right" font-size="12" fill="#3b0764"></text></g></svg>
+      <div class="grid2">
+        <label><span class="sub">Weight per piece</span><input id="weight" type="number" min="1" max="1000000" value="100"></label>
+        <label><span class="sub">Unit</span><select id="unit"><option value="1">mg</option><option value="1000">g</option><option value="1000000">kg</option></select></label>
+      </div>
+      <label><span class="sub">Pieces</span><input id="count" type="number" min="1" max="1000000" value="1"></label>
+      <div class="actions"><button class="primary" id="add">Add</button><button class="ghost" id="reset">Reset</button><button class="ghost" onclick="showPanel('liquid')">Next Lab →</button></div>
+      <div id="balanceStatus" class="status"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="liquid">
+    <div class="card">
+      <div class="h2"><h2>Liquid Measuring</h2><span class="badge">0–1000 mL</span></div>
+      <p class="p">Slider সরিয়ে measuring cylinder-এ জল ভরো। Target: <strong>0.75 L</strong></p>
+      <label><span class="sub">Pour water</span><input id="water" type="range" min="0" max="1000" step="50" value="0"></label>
+      <svg viewBox="0 0 200 230" style="max-width:220px;margin-inline:auto"><rect x="65" y="20" width="70" height="190" rx="8" fill="none" stroke="#4c1d95" stroke-width="3"/><rect id="fill" x="68" y="207" width="64" height="0" fill="#8b5cf6"/><g id="ticks"></g></svg>
+      <div class="metric"><div class="mini"><span class="small">Current</span><strong id="liquidNow">0 mL</strong></div><div class="mini"><span class="small">In litres</span><strong id="liquidL">0 L</strong></div></div>
+      <div id="waterStatus" class="status"></div>
+      <div class="actions" style="margin-top:12px"><button class="ghost" onclick="showPanel('balance')">← Previous</button><button class="ghost" onclick="showPanel('convert')">Next Lab →</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="convert">
+    <div class="card">
+      <div class="h2"><h2>Conversion Sprint</h2><span class="badge" id="convScore">Score 0</span></div>
+      <p class="p" id="question"></p>
+      <label><span class="sub">Your answer</span><input id="answer" type="number" step="any"></label>
+      <div class="actions"><button class="primary" id="check">Check</button><button class="ghost" id="next">Next</button><button class="ghost" onclick="showPanel('balance')">Start Again ↺</button></div>
+      <div id="feedback" class="status"></div>
+      <div class="progressLine"><span id="convBar"></span></div>
+      <p class="small">Tip: 1000 mg = 1 g, 1000 g = 1 kg, 1000 mL = 1 L</p>
+    </div>
+  </section>
+</main>
+<div class="footerNav">
+  <button class="navbtn" data-nav="balance">Balance</button>
+  <button class="navbtn inactive" data-nav="liquid">Liquid</button>
+  <button class="navbtn inactive" data-nav="convert">Convert</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.panel===id));document.querySelectorAll('.footerNav .navbtn').forEach(b=>b.classList.toggle('inactive',b.dataset.nav!==id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));document.querySelectorAll('.footerNav .navbtn').forEach(b=>b.onclick=()=>showPanel(b.dataset.nav));
+
+let mass=0;
+function renderBalance(){const t=+$('target').value;$('left').textContent=$('target').selectedOptions[0].textContent;$('right').textContent=mass>=1000000?(mass/1000000)+' kg':mass>=1000?(mass/1000)+' g':mass+' mg';$('beam').setAttribute('transform',`rotate(${Math.max(-14,Math.min(14,14*(mass-t)/t))} 180 70)`);const s=$('balanceStatus');s.className='status';if(mass===t){s.textContent='✓ Perfect balance!';s.classList.add('good');}else if(mass<t){s.textContent='আরও '+(t-mass)+' mg দরকার।';s.classList.add('warn');}else{s.textContent=''+(mass-t)+' mg বেশি হয়ে গেছে। Reset করে আবার চেষ্টা করো।';s.classList.add('bad');}}
+$('add').onclick=()=>{let w=+$('weight').value,n=+$('count').value;if(!Number.isInteger(w)||!Number.isInteger(n)||w<1||n<1)return;mass+=w*n*+$('unit').value;renderBalance();};$('reset').onclick=()=>{mass=0;renderBalance();};$('target').onchange=()=>{mass=0;renderBalance();};renderBalance();
+
+for(let i=0;i<=10;i++)$('ticks').insertAdjacentHTML('beforeend',`<path d="M135 ${207-i*18.4}h12" stroke="#4c1d95"/><text x="150" y="${211-i*18.4}" font-size="8" fill="#3b0764">${i*100}</text>`);
+function water(){let n=+$('water').value;$('fill').setAttribute('height',n*.184);$('fill').setAttribute('y',207-n*.184);$('liquidNow').textContent=n+' mL';$('liquidL').textContent=(n/1000).toFixed(2)+' L';const s=$('waterStatus');s.className='status';if(n===750){s.textContent='✓ Great! ঠিক 0.75 L হয়েছে।';s.classList.add('good');}else{s.textContent='Target: 750 mL';s.classList.add('warn');}}
+$('water').oninput=water;water();
+const qs=[['1500 mg = কত g?',1.5],['2.5 kg = কত g?',2500],['750 mL = কত L?',0.75],['3 g = কত mg?',3000],['0.5 kg = কত g?',500],['1200 mL = কত L?',1.2],['4.25 kg = কত g?',4250]];
+let qi=0,score=0;
+function renderQ(){$('question').textContent=qs[qi][0];$('answer').value='';$('feedback').textContent='';$('convBar').style.width=((qi)/qs.length*100)+'%';$('convScore').textContent='Score '+score;}
+$('check').onclick=()=>{let v=+$('answer').value;let ok=Math.abs(v-qs[qi][1])<1e-9;const f=$('feedback');f.className='status';if(ok){score++;f.textContent='✓ Correct!';f.classList.add('good');}else{f.textContent='ঠিক উত্তর: '+qs[qi][1];f.classList.add('bad');}$('convScore').textContent='Score '+score;$('convBar').style.width=((qi+1)/qs.length*100)+'%';};
+$('next').onclick=()=>{qi=(qi+1)%qs.length;renderQ();};renderQ();
+</script></body></html>
