@@ -25,7 +25,7 @@
   section.hero.topbar .learn-symbol{display:none!important} section.hero.topbar .star,section.hero.topbar .sparkle-sweep{display:block!important}
 }
 @media(max-width:370px){section.hero.topbar{grid-template-columns:minmax(0,1fr) 62px!important;padding:56px 11px 13px!important;gap:6px!important}section.hero.topbar .profile-orbit{width:52px!important;height:52px!important;flex-basis:52px!important}section.hero.topbar .profile-orbit .avatar,section.hero.topbar .profile-orbit .avatar-placeholder{width:44px!important;height:44px!important}section.hero.topbar h1{font-size:17px!important}section.hero.topbar p#who{font-size:9.5px!important}section.hero.topbar>button#logout{min-width:62px!important;padding:8px 6px!important;font-size:10px!important}}
-</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"></head>
+</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"></head>
 <body>
 <div class="fab-row"><button id="soundBtn" class="sound-fab" type="button" title="Toggle sound">🔇</button><button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button></div>
 <div class="wrap">
@@ -260,7 +260,7 @@ window.addEventListener('unhandledrejection',e=>{console.error('Unhandled app er
 function consumeSharedPracticeImport(){
  const params=new URLSearchParams(location.search),shared=String(params.get('shared_text')||params.get('shared_title')||params.get('shared_url')||'').trim();if(!shared)return;
  $('pracPaste').value=shared;openTab('tests',{scroll:false});practiceParseAndPreview(true);showToast('✅ Shared questions imported');
- ['shared_title','shared_text','shared_url'].forEach(k=>params.delete(k));const qs=params.toString();history.replaceState({},'',location.pathname+(qs?'?'+qs:'')+location.hash);setTimeout(()=>$('pracPaste').scrollIntoView({behavior:'smooth',block:'center'}),100);
+ ['shared_title','shared_text','shared_url'].forEach(k=>params.delete(k));const qs=params.toString();history.replaceState({},'',location.pathname+(qs?'?'+qs:'')+location.hash);window.app21ExamMode?.('practice');setTimeout(()=>$('pracPaste').scrollIntoView({behavior:'smooth',block:'center'}),100);
 }
 
 /* ---------- THEME ---------- */
@@ -414,7 +414,7 @@ function renderSmartDashboard(){
  const safeLast=last==="home"?"notes":last;$("continueTitle").textContent=labels[safeLast]||"Notes";$("continueMeta").textContent="Resume your last section";$("continueBtn").dataset.target=safeLast;
  $("todayAssignmentBtn").disabled=!assignment;$("nextTestBtn").disabled=!next;renderDailyMission();renderCoachSummary();
 }
-$("todayAssignmentBtn").onclick=()=>openTab("assignments");$("nextTestBtn").onclick=()=>openTab("tests");$("weakAreaBtn").onclick=()=>openTab("revision");$("continueBtn").onclick=()=>openTab($("continueBtn").dataset.target||"notes");
+$("todayAssignmentBtn").onclick=()=>openTab("assignments");$("nextTestBtn").onclick=()=>{openTab("tests");window.app21ExamMode?.("catalog");};$("weakAreaBtn").onclick=()=>openTab("revision");$("continueBtn").onclick=()=>openTab($("continueBtn").dataset.target||"notes");
 
 /* ---------- DAILY MISSION + AI COACH + QUICK FIND ---------- */
 function performanceContext(){
@@ -443,7 +443,7 @@ function quickFindItems(){return [
 function renderQuickFind(){const q=$('quickFindInput').value.trim().toLocaleLowerCase(),items=quickFindItems().filter(x=>!q||(x.title+' '+x.meta).toLocaleLowerCase().includes(q)).slice(0,20);$('quickFindResults').innerHTML=items.length?items.map(x=>`<button type="button" class="quick-result" data-type="${x.type}" data-id="${escapeHTML(x.id)}"><span><b>${escapeHTML(x.title)}</b><small>${escapeHTML(x.meta)}</small></span><span>↗</span></button>`).join(''):`<p class="muted">No match found.</p>`;document.querySelectorAll('.quick-result').forEach(b=>b.onclick=()=>openQuickResult(b.dataset.type,b.dataset.id));}
 function openQuickFind(){renderQuickFind();$('quickFindOverlay').classList.remove('hidden');setTimeout(()=>$('quickFindInput').focus(),30);}
 function closeQuickFind(){$('quickFindOverlay').classList.add('hidden');}
-function openQuickResult(type,id){closeQuickFind();if(type==='section')return openTab(id);if(type==='note'){openTab('notes');const n=notes.find(x=>x.id===id);$('noteSearch').value=n?.title||'';renderNotes();return;}if(type==='test'){openTab('tests');const t=tests.find(x=>x.id===id);$('testSearch').value=t?.title||'';renderTests();return;}if(type==='assignment'){openTab('assignments');setTimeout(()=>document.querySelector(`[data-assignment-id="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),80);}}
+function openQuickResult(type,id){closeQuickFind();if(type==='section')return openTab(id);if(type==='note'){openTab('notes');const n=notes.find(x=>x.id===id);$('noteSearch').value=n?.title||'';renderNotes();return;}if(type==='test'){openTab('tests');window.app21ExamMode?.('catalog');const t=tests.find(x=>x.id===id);$('testSearch').value=t?.title||'';renderTests();return;}if(type==='assignment'){openTab('assignments');setTimeout(()=>document.querySelector(`[data-assignment-id="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),80);}}
 $('quickFindBtn').onclick=openQuickFind;$('quickFindClose').onclick=closeQuickFind;$('quickFindInput').oninput=renderQuickFind;$('quickFindOverlay').onclick=e=>{if(e.target.id==='quickFindOverlay')closeQuickFind();};
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openQuickFind();}else if(e.key==='/'&&!typing){e.preventDefault();openQuickFind();}else if(e.key==='Escape'&&!$('quickFindOverlay').classList.contains('hidden'))closeQuickFind();});
 
@@ -615,7 +615,7 @@ function updateTestProgress(){
 function renderTestQuestions(){
  $("testForm").innerHTML=activeTest.questions.map((x,i)=>`<div class="q test-question" id="question-${i}"><div class="question-head"><span class="pill">${escapeHTML(x.topic||"Question")}</span><button type="button" class="secondary mark-review" data-index="${i}">☆ Mark for Review</button></div><p><b>${i+1}. ${escapeHTML(x.q)}</b></p>${x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" ${Number(answers["q"+i])===j?"checked":""}> ${String.fromCharCode(65+j)}. ${escapeHTML(o)}</label>`).join("")}<div class="confidence-row"><span>How sure are you?</span><button type="button" class="confidence-btn" data-index="${i}" data-confidence="sure">😎 Sure</button><button type="button" class="confidence-btn" data-index="${i}" data-confidence="maybe">🤔 Maybe</button><button type="button" class="confidence-btn" data-index="${i}" data-confidence="guess">🎲 Guess</button></div></div>`).join("");
  $("questionPalette").innerHTML=activeTest.questions.map((_,i)=>`<button type="button" class="palette-btn" data-index="${i}" aria-label="Go to question ${i+1}">${i+1}</button>`).join("");
- document.querySelectorAll(".palette-btn").forEach(b=>b.onclick=()=>$("question-"+b.dataset.index).scrollIntoView({behavior:"smooth",block:"start"}));
+ document.querySelectorAll(".palette-btn").forEach(b=>b.onclick=()=>window.app21Question?window.app21Question(Number(b.dataset.index)):$("question-"+b.dataset.index).scrollIntoView({behavior:"smooth",block:"start"}));
  document.querySelectorAll(".mark-review").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.index);markedForReview.has(i)?markedForReview.delete(i):markedForReview.add(i);updateTestProgress();queueAttemptSave();});
  document.querySelectorAll(".confidence-btn").forEach(b=>b.onclick=()=>{const key="q"+b.dataset.index,value=b.dataset.confidence;confidenceMap[key]=value;recordAttemptEvent({type:"confidence",q:Number(b.dataset.index),confidence:value});updateTestProgress();queueAttemptSave();});
  updateTestProgress();
@@ -658,7 +658,7 @@ function tick(){
  $("timer").textContent=`⏱ ${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;
  if(left<=0){clearInterval(timerHandle);finishTest(true);}
 }
-$("jumpUnanswered").onclick=()=>{if(!activeTest)return;const i=activeTest.questions.findIndex((_,idx)=>!Object.hasOwn(answers,"q"+idx));if(i<0)return showToast("সব question answered হয়েছে।");$("question-"+i).scrollIntoView({behavior:"smooth",block:"start"});};
+$("jumpUnanswered").onclick=()=>{if(!activeTest)return;const i=activeTest.questions.findIndex((_,idx)=>!Object.hasOwn(answers,"q"+idx));if(i<0)return showToast("সব question answered হয়েছে।");if(window.app21Question)window.app21Question(i);else $("question-"+i).scrollIntoView({behavior:"smooth",block:"start"});};
 $("testFullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await $("runner").requestFullscreen();else await document.exitFullscreen();}catch{showToast("এই browser full screen support করছে না।");}};
 window.addEventListener("beforeunload",e=>{if(activeAttempt&&!attemptSubmitted){e.preventDefault();e.returnValue="";}});
 $("submitTest").onclick=()=>{if(attemptSubmitting||attemptSubmitted)return;const unanswered=(activeTest?.questions?.length||0)-Object.keys(answers).length,marked=markedForReview.size,msg=`Final submit করতে নিশ্চিত?${unanswered?`\n${unanswered}টি unanswered আছে।`:""}${marked?`\n${marked}টি review-marked আছে।`:""}`;if(confirm(msg))finishTest(false);};
@@ -675,11 +675,11 @@ async function finishTest(auto){
  const unsub=onSnapshot(doc(db,"attempts",activeAttempt),s=>{
    if(!s.exists()){unsub();recoverDeletedAttempt("ℹ️ Teacher এই attempt reset/delete করেছেন। এখন নতুন করে test শুরু করা যাবে।");return;}
    const d=s.data();if(d?.score!=null){
-     $("resultBox").classList.remove("hidden");
+     $("runner").classList.add("hidden");$("resultBox").classList.remove("hidden");
      $("resultBox").innerHTML=`<span class="pill">RESULT</span><h2>${escapeHTML(activeTest.title)}</h2><h1>${d.score}/${d.total}</h1><p><b>${d.percentage}%</b></p>${confidenceSummaryHTML(d)}<button id="reviewNow" class="secondary">📝 Answer Review</button> ${Array.isArray(d.answerTimeline)&&d.answerTimeline.length?`<button id="replayNow" class="secondary">⏱ Exam Replay</button>`:""}<div class="notice">Revision-এর জন্য weak-topic ChatGPT help ব্যবহার করতে পারো।</div>`;
      $("reviewNow").onclick=()=>showReview(activeTest.title,d.review,d);if($("replayNow"))$("replayNow").onclick=()=>showExamReplay({...d,id:activeAttempt,testTitle:activeTest.title});
      if(d.percentage>=80){confettiBurst(d.percentage===100?150:90);playChime(d.percentage===100?"perfect":"success");}
-     unsub();loadProgressAndLeaderboard();renderTests();
+     unsub();loadProgressAndLeaderboard();renderTests();$("resultBox").scrollIntoView({behavior:"smooth"});
    }
  });
 }
@@ -791,7 +791,7 @@ function renderConfidenceAnalytics(attempts){
 function renderMasteryMap(topicRows){
  const classify=p=>p>=85?['mastered','✅ Mastered']:p>=70?['strong','🟢 Strong']:p>=50?['building','🟡 Building']:['priority','🔴 Priority'];$('masteryCount').textContent=`${topicRows.filter(r=>r.pct>=85).length} mastered`;
  $('masteryMap').innerHTML=topicRows.length?topicRows.map((r,i)=>{const [cls,label]=classify(r.pct);return `<article class="mastery-node ${cls}"><div class="mastery-node-head"><span>${label}</span><b>${r.pct}%</b></div><h3>${escapeHTML(r.label)}</h3><div class="mastery-progress"><i style="width:${r.pct}%"></i></div><small>${r.correct}/${r.total} correct</small>${r.pct<85?`<button type="button" class="secondary mastery-practice" data-topic-index="${i}">Practice this</button>`:''}</article>`;}).join(''):`<p class="muted">Graded result-এর পরে mastery map তৈরি হবে।</p>`;
- document.querySelectorAll('.mastery-practice').forEach(b=>b.onclick=()=>{const r=topicRows[Number(b.dataset.topicIndex)];openTab('tests');$('pracTopic').value=r.label;$('pracCount').value='5';$('pracTopic').scrollIntoView({behavior:'smooth',block:'center'});showToast(`Practice focus: ${r.label}`);});
+ document.querySelectorAll('.mastery-practice').forEach(b=>b.onclick=()=>{const r=topicRows[Number(b.dataset.topicIndex)];openTab('tests');window.app21ExamMode?.('practice');$('pracTopic').value=r.label;$('pracCount').value='5';$('pracTopic').scrollIntoView({behavior:'smooth',block:'center'});showToast(`Practice focus: ${r.label}`);});
 }
 async function loadProgressAndLeaderboard(useCache=false,loadLeaderboard=true){
  let mine=progressMine;
@@ -974,4 +974,4 @@ function listenMyDoubts(){
   $("myDoubts").innerHTML=items.map(x=>`<div class="doubt-item"><div class="topbar"><span class="pill">${escapeHTML(subjectName(x.subjectId))}</span><span class="${x.status==='open'?'status-open':'status-answered'}">${x.status==='open'?'⏳ Waiting':'✅ Answered'}</span></div><p class="doubt-q">${escapeHTML(x.question)}</p>${x.answer?`<div class="doubt-a">${escapeHTML(x.answer)}</div>`:""}</div>`).join("")||"<p class='muted'>এখনো কোনো doubt পাঠাওনি।</p>";
  });
 }
-</script><script src="vivid-motion.js?v=13"></script><script src="playful.js?v=14"></script><script src="space-mission.js?v=15"></script><script src="little-lab.js?v=16"></script><script src="organize.js?v=20"></script></body></html>
+</script><script src="vivid-motion.js?v=13"></script><script src="playful.js?v=14"></script><script src="space-mission.js?v=15"></script><script src="little-lab.js?v=16"></script><script src="organize.js?v=20"></script><script src="app21.js?v=21"></script></body></html>
