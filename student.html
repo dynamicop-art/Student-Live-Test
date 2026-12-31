@@ -25,7 +25,7 @@
   section.hero.topbar .learn-symbol{display:none!important} section.hero.topbar .star,section.hero.topbar .sparkle-sweep{display:block!important}
 }
 @media(max-width:370px){section.hero.topbar{grid-template-columns:minmax(0,1fr) 62px!important;padding:56px 11px 13px!important;gap:6px!important}section.hero.topbar .profile-orbit{width:52px!important;height:52px!important;flex-basis:52px!important}section.hero.topbar .profile-orbit .avatar,section.hero.topbar .profile-orbit .avatar-placeholder{width:44px!important;height:44px!important}section.hero.topbar h1{font-size:17px!important}section.hero.topbar p#who{font-size:9.5px!important}section.hero.topbar>button#logout{min-width:62px!important;padding:8px 6px!important;font-size:10px!important}}
-</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"><link rel="stylesheet" href="dashboard28.css?v=28"><link rel="stylesheet" href="design29.css?v=29"></head>
+</style><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="premium.css?v=11"><link rel="stylesheet" href="learning-plus.css?v=12"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="space-mission.css?v=15"><link rel="stylesheet" href="little-lab.css?v=16"><link rel="stylesheet" href="learning-world.css?v=17"><link rel="stylesheet" href="studio.css?v=18"><link rel="stylesheet" href="math-lab.css?v=19"><link rel="stylesheet" href="organize.css?v=20"><link rel="stylesheet" href="app21.css?v=21"><link rel="stylesheet" href="lab22.css?v=22"><link rel="stylesheet" href="repair26.css?v=26"><link rel="stylesheet" href="repair27.css?v=27"><link rel="stylesheet" href="dashboard28.css?v=28"><link rel="stylesheet" href="design29.css?v=29"><link rel="stylesheet" href="v30.css?v=30"></head>
 <body>
 <div class="fab-row"><button id="soundBtn" class="sound-fab" type="button" title="Toggle sound">🔇</button><button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button></div>
 <div class="wrap">
@@ -57,10 +57,10 @@
   <button id="moreNavBtn" class="mobile-more" type="button">☰ More</button>
 </nav>
 <div class="utility-strip" aria-label="App tools">
-  <button id="quickFindBtn" type="button" class="secondary utility-btn">⌘ Quick Find</button>
+  <a class="btn secondary utility-btn" href="my-learning.html">My Class</a><button id="quickFindBtn" type="button" class="secondary utility-btn">⌘ Quick Find</button>
   <button id="installAppBtn" type="button" class="secondary utility-btn hidden">⬇ Install App</button>
   <span id="networkBadge" class="network-badge" aria-live="polite">● Online</span>
-  <span class="version-badge">STUDY EDITION · 10</span>
+  <span class="version-badge">V31 · HOME STUDY</span>
 </div>
 
 <!-- ================= HOME ================= -->
@@ -225,7 +225,7 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 <div id="replayOverlay" class="modal-overlay hidden"><div class="modal-card replay-modal"><div class="topbar"><div><span class="section-kicker">EXAM TELEMETRY</span><h3 id="replayTitle">Exam Replay</h3></div><button id="replayClose" class="secondary">✕</button></div><div id="replayInsights" class="replay-insights"></div><div id="replayTimeline" class="replay-timeline"></div></div></div>
 <div id="quickFindOverlay" class="modal-overlay hidden"><div class="modal-card quick-find-modal"><div class="topbar"><div><span class="section-kicker">UNIVERSAL SEARCH</span><h3>⌘ Quick Find</h3></div><button id="quickFindClose" class="secondary">✕</button></div><input id="quickFindInput" class="quick-find-input" autocomplete="off" placeholder="Search notes, tests, assignments, sections…"><div id="quickFindResults" class="quick-find-results"></div><p class="muted quick-find-hint">Tip: Ctrl/⌘ + K opens this from anywhere.</p></div></div>
 
-<div id="moreNavSheet" class="nav-sheet hidden" aria-hidden="true"><button id="closeMoreNav" class="nav-sheet-backdrop" type="button" aria-label="Close menu"></button><div class="nav-sheet-card"><div class="nav-sheet-head"><b>More Sections</b><button id="closeMoreNavTop" type="button" class="secondary">✕</button></div><div class="nav-sheet-grid"><button data-open-tab="assignments">📌<span>Assignments</span></button><button data-open-tab="revision">🧠<span>Revision</span></button><button data-open-tab="progress">📊<span>Progress</span></button><button data-open-tab="history">🗂️<span>History</span></button><button data-open-tab="games">🎮<span>Games</span></button><button data-open-tab="doubts">💬<span>Doubts</span></button></div></div></div>
+<div id="moreNavSheet" class="nav-sheet hidden" aria-hidden="true"><button id="closeMoreNav" class="nav-sheet-backdrop" type="button" aria-label="Close menu"></button><div class="nav-sheet-card"><div class="nav-sheet-head"><b>More Sections</b><button id="closeMoreNavTop" type="button" class="secondary">✕</button></div><div class="nav-sheet-grid"><a class="btn secondary" href="my-learning.html">▣ My Class</a><button data-open-tab="assignments">📌<span>Assignments</span></button><button data-open-tab="revision">🧠<span>Revision</span></button><button data-open-tab="progress">📊<span>Progress</span></button><button data-open-tab="history">🗂️<span>History</span></button><button data-open-tab="games">🎮<span>Games</span></button><button data-open-tab="doubts">💬<span>Doubts</span></button></div></div></div>
 
 <!-- ================= DOUBTS ================= -->
 <section id="doubts" class="tab hidden">
@@ -241,7 +241,8 @@ TOPIC: Topic"></textarea><div class="practice-import-actions"><button id="pracPr
 
 <script src="premium-shell.js?v=11"></script><script src="studio.js?v=18"></script>
 <script type="module">
-import {initStudentLabs} from "./lab-manager.js?v=29";
+import {initPersonalStudio} from "./v30-personal.js";
+import {initStudentLabs} from "./lab-manager.js?v=30";
 import {initStudyDesk, updateDeadlines} from "./study-desk.js";
 import {initLearningWorld} from "./learning-world.js";
 import {initLearningPlus,compressAvatar} from "./learning-plus.js?v=28";
@@ -266,7 +267,7 @@ updateNetworkBadge();window.addEventListener('online',updateNetworkBadge);window
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installAppBtn').classList.remove('hidden');});
 window.addEventListener('appinstalled',()=>{$('installAppBtn').classList.add('hidden');deferredInstallPrompt=null;showToast('✅ App installed');});
 $('installAppBtn').onclick=async()=>{if(!deferredInstallPrompt)return showToast('Install option browser menu-তে পাওয়া যেতে পারে।');deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installAppBtn').classList.add('hidden');};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=29').catch(e=>console.warn('Service worker unavailable',e)));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=31').catch(e=>console.warn('Service worker unavailable',e)));
 window.addEventListener('unhandledrejection',e=>{console.error('Unhandled app error',e.reason);if(!String(e.reason||'').includes('permission'))showToast('একটি operation complete হয়নি—আবার চেষ্টা করো।');});
 
 function consumeSharedPracticeImport(){
@@ -311,9 +312,16 @@ $("logout").onclick=async()=>{
  finally{clearTimeout(forceRedirect);location.href="index.html";}
 };
 onAuthStateChanged(auth,async u=>{
- if(!u){location.href="index.html";return;}
+ if(!u){location.href="index.html"+location.search;return;}
  const p=await getDoc(doc(db,"users",u.uid));if(!p.exists()){await signOut(auth);location.href="index.html";return;}
  profile=p.data();
+ const invitation=await getDoc(doc(db,"invites",(u.email||"").toLowerCase()));
+ if(!invitation.exists()||invitation.data().active!==true||["blocked","archived"].includes(profile.accessStatus)){await signOut(auth);location.replace("index.html?blocked=1");return;}
+ const revoke=()=>{clearInterval(timerHandle);document.querySelector(".wrap")?.replaceChildren(document.createTextNode("Student access removed. Please contact teacher."));signOut(auth).finally(()=>location.replace("index.html?blocked=1"));};
+ onSnapshot(doc(db,"invites",(u.email||"").toLowerCase()),d=>{if(!d.exists()||d.data().active!==true)revoke();});
+ onSnapshot(doc(db,"users",u.uid),d=>{if(!d.exists()||["blocked","archived"].includes(d.data().accessStatus))revoke();else if(d.data().classId!==profile.classId)location.reload();});
+ try{await initPersonalStudio({db,uid:u.uid,profile,openTab:id=>openTab(id),applyColorTheme});}catch(e){console.warn("Personal studio",e);}
+
  $("welcome").textContent=`Hi, ${profile.name} 👋`;$("who").textContent=`${profile.className} · ${profile.email}`;
  renderAvatar();
  initStudyDesk(u.uid);renderFocusWeek();
@@ -324,7 +332,7 @@ onAuthStateChanged(auth,async u=>{
  await loadData();
  await streakTask;
  consumeSharedPracticeImport();consumeDuelChallenge();
- const savedTab=localStorage.getItem(`lastTab:${u.uid}`);if(savedTab&&$(savedTab))openTab(savedTab,{remember:false,scroll:false});
+ const linkTab=new URLSearchParams(location.search).get("tab");const savedTab=["home","notes","tests","games","updates","assignments","revision","progress","history"].includes(linkTab)?linkTab:localStorage.getItem("lastTab:"+u.uid);if(savedTab&&$(savedTab))openTab(savedTab,{remember:false,scroll:false});
 });
 
 const MORE_TABS=new Set(["assignments","revision","history","doubts","desk","updates","account"]);
@@ -462,12 +470,13 @@ function quickFindItems(){return [
  ...QUICK_SECTIONS.map(([id,label])=>({type:'section',id,title:label,meta:'Section'})),
  ...notes.map(n=>({type:'note',id:n.id,title:n.title,meta:`Note · ${n.chapter||subjectName(n.subjectId)}`})),
  ...tests.map(t=>({type:'test',id:t.id,title:t.title,meta:`Test · ${subjectName(t.subjectId)} · ${t.chapter||'General'}`})),
+ ...(window.v30LabItems||[]).map(l=>({type:"lab",id:l.id,title:l.title,meta:"Lab · "+l.subject+" · "+l.chapter})),
  ...assignments.map(a=>({type:'assignment',id:a.id,title:a.title,meta:`Assignment${a.dueDate?' · due '+a.dueDate:''}`}))
 ];}
 function renderQuickFind(){const q=$('quickFindInput').value.trim().toLocaleLowerCase(),items=quickFindItems().filter(x=>!q||(x.title+' '+x.meta).toLocaleLowerCase().includes(q)).slice(0,20);$('quickFindResults').innerHTML=items.length?items.map(x=>`<button type="button" class="quick-result" data-type="${x.type}" data-id="${escapeHTML(x.id)}"><span><b>${escapeHTML(x.title)}</b><small>${escapeHTML(x.meta)}</small></span><span>↗</span></button>`).join(''):`<p class="muted">No match found.</p>`;document.querySelectorAll('.quick-result').forEach(b=>b.onclick=()=>openQuickResult(b.dataset.type,b.dataset.id));}
 function openQuickFind(){renderQuickFind();$('quickFindOverlay').classList.remove('hidden');setTimeout(()=>$('quickFindInput').focus(),30);}
 function closeQuickFind(){$('quickFindOverlay').classList.add('hidden');}
-function openQuickResult(type,id){closeQuickFind();if(type==='section')return openTab(id);if(type==='note'){openTab('notes');const n=notes.find(x=>x.id===id);$('noteSearch').value=n?.title||'';renderNotes();return;}if(type==='test'){openTab('tests');window.app21ExamMode?.('catalog');const t=tests.find(x=>x.id===id);$('testSearch').value=t?.title||'';renderTests();return;}if(type==='assignment'){openTab('assignments');setTimeout(()=>document.querySelector(`[data-assignment-id="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),80);}}
+function openQuickResult(type,id){closeQuickFind();if(type==='section')return openTab(id);if(type==='lab'){openTab('games');window.v30SelectLab?.(id);return;}if(type==='note'){openTab('notes');const n=notes.find(x=>x.id===id);$('noteSearch').value=n?.title||'';renderNotes();return;}if(type==='test'){openTab('tests');window.app21ExamMode?.('catalog');const t=tests.find(x=>x.id===id);$('testSearch').value=t?.title||'';renderTests();return;}if(type==='assignment'){openTab('assignments');setTimeout(()=>document.querySelector(`[data-assignment-id="${CSS.escape(id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}),80);}}
 $('quickFindBtn').onclick=openQuickFind;$('quickFindClose').onclick=closeQuickFind;$('quickFindInput').oninput=renderQuickFind;$('quickFindOverlay').onclick=e=>{if(e.target.id==='quickFindOverlay')closeQuickFind();};
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openQuickFind();}else if(e.key==='/'&&!typing){e.preventDefault();openQuickFind();}else if(e.key==='Escape'&&!$('quickFindOverlay').classList.contains('hidden'))closeQuickFind();});
 
@@ -625,7 +634,7 @@ function renderTests(){
  const list=tests.filter(t=>(!subjectId||t.subjectId===subjectId)&&(!unit||catalogUnitKey(t.chapter)===unit)&&(!q||`${t.title||""} ${catalogUnitName(t.chapter)} ${subjectName(t.subjectId)}`.toLocaleLowerCase().includes(q))).sort((a,b)=>testCatalogCompare(`${subjectName(a.subjectId)}\u0000${catalogUnitName(a.chapter)}\u0000${a.title}`,`${subjectName(b.subjectId)}\u0000${catalogUnitName(b.chapter)}\u0000${b.title}`)),groups=new Map();
  list.forEach(test=>{const key=`${test.subjectId}\u001f${catalogUnitKey(test.chapter)}`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(test);});
  $("studentTestCount").textContent=`${list.length} / ${tests.length} tests`;const unitLabel=unit?$("testUnitFilter").selectedOptions[0]?.textContent||unit:"All Units";$("studentTestScope").textContent=`Showing: ${subjectId?subjectName(subjectId):"All Subjects"} · ${unitLabel}`;
- $("testsList").innerHTML=[...groups.values()].map(items=>{const first=items[0],unitName=catalogUnitName(first.chapter);return `<section class="test-catalog-group"><div class="test-group-head"><div><span class="pill">${escapeHTML(subjectName(first.subjectId))}</span><h3>${escapeHTML(unitName)}</h3></div><span class="pill gold">${items.length} exam${items.length===1?"":"s"}</span></div><div class="test-card-grid">${items.map(t=>{const submitted=studentAttempts.filter(a=>a.testId===t.id&&a.status==="submitted"),resumable=studentAttempts.some(a=>a.testId===t.id&&a.status==="in_progress"),start=readableDate(t.startAt||t.startsAt),locked=!!start&&start.getTime()>Date.now(),valid=hasValidTestQuestions(t),label=locked?"Not open yet":!valid?"Test needs correction":resumable?"Resume Test":submitted.length?"Retake Test":"Start Test";return `<article class="test-library-card student-test-card"><div><span class="pill teal">${escapeHTML(unitName)}</span>${submitted.length?` <span class="pill">${submitted.length} submitted</span>`:""}${resumable?` <span class="pill gold">In progress</span>`:""}<h3>${escapeHTML(t.title)}</h3><p class="muted">${Number(t.questionCount)||t.questions?.length||0} questions · ${Number(t.durationMinutes)||0} min${start?` · ${start.toLocaleString("en-IN")}`:""}</p>${!valid?`<p class="catalog-warning">⚠️ এই test-এ valid question নেই—Teacher-কে test-টি ঠিক করতে বলো।</p>`:""}</div><button class="startTest" data-id="${escapeHTML(t.id)}" ${locked||!valid?"disabled":""}>${label}</button></article>`;}).join("")}</div></section>`;}).join("")||"<div class='catalog-empty'><b>No matching tests</b><span>Subject/Unit filter change করো অথবা Reset চাপো।</span></div>";
+ $("testsList").innerHTML=[...groups.values()].map(items=>{const first=items[0],unitName=catalogUnitName(first.chapter);return `<section class="test-catalog-group"><div class="test-group-head"><div><span class="pill">${escapeHTML(subjectName(first.subjectId))}</span><h3>${escapeHTML(unitName)}</h3></div><span class="pill gold">${items.length} exam${items.length===1?"":"s"}</span></div><div class="test-card-grid">${items.map(t=>{const submitted=studentAttempts.filter(a=>a.testId===t.id&&a.status==="submitted"),resumable=studentAttempts.some(a=>a.testId===t.id&&a.status==="in_progress"),start=readableDate(t.startAt||t.startsAt),closed=!!readableDate(t.closeAt)&&readableDate(t.closeAt).getTime()<=Date.now()&&!resumable,locked=(!!start&&start.getTime()>Date.now())||closed||(t.singleAttempt===true&&submitted.length>0&&!resumable),valid=hasValidTestQuestions(t),label=closed?"Start window closed":t.singleAttempt&&submitted.length&&!resumable?"Completed":locked?"Not open yet":!valid?"Test needs correction":resumable?"Resume Test":submitted.length?"Retake Test":"Start Test";return `<article class="test-library-card student-test-card"><div><span class="pill teal">${escapeHTML(unitName)}</span>${submitted.length?` <span class="pill">${submitted.length} submitted</span>`:""}${resumable?` <span class="pill gold">In progress</span>`:""}<h3>${escapeHTML(t.title)}</h3><p class="muted">${Number(t.questionCount)||t.questions?.length||0} questions · ${Number(t.durationMinutes)||0} min${start?` · ${start.toLocaleString("en-IN")}`:""}${t.closeAt?" · Start by "+readableDate(t.closeAt)?.toLocaleString("en-IN"):""}${t.singleAttempt?" · One attempt":""}</p>${!valid?`<p class="catalog-warning">⚠️ এই test-এ valid question নেই—Teacher-কে test-টি ঠিক করতে বলো।</p>`:""}</div><button class="startTest" data-id="${escapeHTML(t.id)}" ${locked||!valid?"disabled":""}>${label}</button></article>`;}).join("")}</div></section>`;}).join("")||"<div class='catalog-empty'><b>No matching tests</b><span>Subject/Unit filter change করো অথবা Reset চাপো।</span></div>";
  document.querySelectorAll(".startTest").forEach(b=>b.onclick=()=>startTest(b.dataset.id));
 }
 $("testSubjectFilter").onchange=()=>refreshStudentTestFilters({resetUnit:true});$("testUnitFilter").onchange=renderTests;$("testSearch").oninput=renderTests;$("studentTestClear").onclick=()=>{$("testSubjectFilter").value="";$("testSearch").value="";refreshStudentTestFilters({resetUnit:true});};
@@ -645,10 +654,13 @@ function renderTestQuestions(){
  updateTestProgress();
 }
 function recordAttemptEvent(event){if(!startMs)return;answerTimeline.push({...event,at:Math.max(0,Math.round((Date.now()-startMs)/1000))});if(answerTimeline.length>600)answerTimeline=answerTimeline.slice(-600);}
-function queueAttemptSave(){clearTimeout(queueAttemptSave.timer);queueAttemptSave.timer=setTimeout(async()=>{if(!activeAttempt||attemptSubmitted)return;try{await updateDoc(doc(db,"attempts",activeAttempt),{answers,progress:Object.keys(answers).length,markedForReview:[...markedForReview],confidence:confidenceMap,answerTimeline,lastUpdated:serverTimestamp()});$("testStatus").textContent="✓ Progress saved";}catch(e){console.error(e);try{const current=activeAttempt&&await getDoc(doc(db,"attempts",activeAttempt));if(!current||!current.exists()){recoverDeletedAttempt("ℹ️ Teacher এই attempt reset/delete করেছেন। এখন নতুন করে test শুরু করা যাবে।");return;}}catch{}$("testStatus").textContent="⚠️ Save failed—check internet before submitting.";}},450);}
+function draftKey(){return "v30:exam:"+auth.currentUser?.uid+":"+activeAttempt;}
+function saveExamDraft(){if(!activeAttempt||attemptSubmitted)return;try{localStorage.setItem(draftKey(),JSON.stringify({answers,markedForReview:[...markedForReview],confidence:confidenceMap,answerTimeline,savedAt:Date.now()}));}catch{}}
+function clearExamDraft(){try{localStorage.removeItem(draftKey());}catch{}}
+function queueAttemptSave(){saveExamDraft();clearTimeout(queueAttemptSave.timer);queueAttemptSave.timer=setTimeout(async()=>{if(!activeAttempt||attemptSubmitted)return;if(!navigator.onLine){$("testStatus").textContent="Offline · answers saved on this device";return;}try{await updateDoc(doc(db,"attempts",activeAttempt),{answers,progress:Object.keys(answers).length,markedForReview:[...markedForReview],confidence:confidenceMap,answerTimeline,lastUpdated:serverTimestamp()});$("testStatus").textContent="✓ Progress saved";}catch(e){console.error(e);try{const current=activeAttempt&&await getDoc(doc(db,"attempts",activeAttempt));if(!current||!current.exists()){recoverDeletedAttempt("ℹ️ Teacher এই attempt reset/delete করেছেন। এখন নতুন করে test শুরু করা যাবে।");return;}}catch{}$("testStatus").textContent="⚠️ Save failed—check internet before submitting.";}},450);}
 function attemptTimeMs(value){if(!value)return 0;if(typeof value.toMillis==="function")return value.toMillis();return Number(value.seconds||0)*1000+Number(value.nanoseconds||0)/1000000;}
 function makeAttemptToken(){const uuid=globalThis.crypto?.randomUUID?.();return uuid?uuid.replaceAll("-",""):`${Date.now().toString(36)}${Math.random().toString(36).slice(2,22)}`;}
-function recoverDeletedAttempt(message){const removedId=activeAttempt;clearTimeout(queueAttemptSave.timer);clearInterval(timerHandle);if(removedId)studentAttempts=studentAttempts.filter(a=>a.id!==removedId);activeAttempt=null;activeTest=null;answers={};markedForReview=new Set();confidenceMap={};answerTimeline=[];attemptSubmitting=false;attemptSubmitted=false;$("runner").classList.add("hidden");$("testStatus").textContent="";$("testLoadMsg").textContent=message;renderTests();loadProgressAndLeaderboard().catch(e=>console.error("attempt reset refresh failed",e));}
+function recoverDeletedAttempt(message){const removedId=activeAttempt;clearExamDraft();clearTimeout(queueAttemptSave.timer);clearInterval(timerHandle);if(removedId)studentAttempts=studentAttempts.filter(a=>a.id!==removedId);activeAttempt=null;activeTest=null;answers={};markedForReview=new Set();confidenceMap={};answerTimeline=[];attemptSubmitting=false;attemptSubmitted=false;$("runner").classList.add("hidden");$("testStatus").textContent="";$("testLoadMsg").textContent=message;renderTests();loadProgressAndLeaderboard().catch(e=>console.error("attempt reset refresh failed",e));}
 async function startTest(id){
  const selected=tests.find(t=>t.id===id);if(!selected||startingTest)return;
  if(activeAttempt&&!attemptSubmitted){if(activeTest?.id===id){$("runner").scrollIntoView({behavior:"smooth"});return;}showToast("আগের in-progress test আগে submit বা Teacher-এর মাধ্যমে reset করো।");$("runner").scrollIntoView({behavior:"smooth"});return;}
@@ -659,16 +671,17 @@ async function startTest(id){
   const own=await getDocs(query(collection(db,"attempts"),where("uid","==",auth.currentUser.uid)));
   studentAttempts=own.docs.map(d=>({id:d.id,...d.data()}));progressMine=studentAttempts.filter(a=>a.status==="submitted");
   const inProgress=studentAttempts.filter(a=>a.testId===id&&a.status==="in_progress").sort((a,b)=>attemptTimeMs(b.startedAt)-attemptTimeMs(a.startedAt)||String(b.id).localeCompare(String(a.id)))[0];
+  if(!inProgress&&((selected.singleAttempt===true&&studentAttempts.some(a=>a.testId===id))||(readableDate(selected.closeAt)?.getTime()<=Date.now())))throw Error("Test start window closed or already attempted");
   activeTest=selected;answers={};markedForReview=new Set();confidenceMap={};answerTimeline=[];attemptSubmitting=false;attemptSubmitted=false;$("submitTest").disabled=false;$("printPaperBtn").classList.add("hidden");$("testStatus").textContent="";
   let existingData=null;
   if(inProgress){const existing=await getDoc(doc(db,"attempts",inProgress.id));if(existing.exists()&&existing.data().status==="in_progress"){activeAttempt=inProgress.id;existingData=existing.data();}}
   if(existingData){
-   answers=existingData.answers||{};markedForReview=new Set((existingData.markedForReview||[]).map(Number));confidenceMap=existingData.confidence||{};answerTimeline=Array.isArray(existingData.answerTimeline)?existingData.answerTimeline.slice(-600):[];startMs=attemptTimeMs(existingData.startedAt)||Date.now();$("testStatus").textContent="↩ Saved attempt resumed.";
+   answers=existingData.answers||{};markedForReview=new Set((existingData.markedForReview||[]).map(Number));confidenceMap=existingData.confidence||{};answerTimeline=Array.isArray(existingData.answerTimeline)?existingData.answerTimeline.slice(-600):[];startMs=attemptTimeMs(existingData.startedAt)||Date.now();try{const draft=JSON.parse(localStorage.getItem(draftKey())||"null");if(draft&&draft.savedAt>attemptTimeMs(existingData.lastUpdated)&&draft.savedAt<=startMs+Number(selected.durationMinutes||30)*60000){answers=draft.answers||answers;markedForReview=new Set(draft.markedForReview||[]);confidenceMap=draft.confidence||{};answerTimeline=draft.answerTimeline||[];}}catch{}$("testStatus").textContent="↩ Saved attempt resumed.";
   }else{
    const token=makeAttemptToken(),sameTest=studentAttempts.filter(a=>a.testId===id),submittedCount=sameTest.filter(a=>a.status==="submitted").length,attemptNumber=sameTest.length+1;
-   activeAttempt=`${id}_${auth.currentUser.uid}_${token}`;startMs=Date.now();
+   activeAttempt=selected.singleAttempt===true?id+"_"+auth.currentUser.uid:id+"_"+auth.currentUser.uid+"_"+token;startMs=Date.now();
    const payload={attemptId:activeAttempt,attemptToken:token,attemptNumber,isRetake:submittedCount>0,uid:auth.currentUser.uid,studentName:profile.name,classId:profile.classId,testId:id,testTitle:selected.title,subjectId:selected.subjectId,status:"in_progress",progress:0,answers:{},markedForReview:[],confidence:{},answerTimeline:[],startedAt:serverTimestamp()};
-   await setDoc(doc(db,"attempts",activeAttempt),payload);studentAttempts.push({...payload,id:activeAttempt,startedAt:{seconds:Math.floor(startMs/1000)}});$("testStatus").textContent=submittedCount?`🔁 Retake #${attemptNumber}. Leaderboard-এর প্রথম result বদলাবে না।`:"🏆 First attempt—এই result leaderboard-এর জন্য eligible।";
+   if(selected.singleAttempt===true){delete payload.attemptId;delete payload.attemptToken;delete payload.attemptNumber;delete payload.isRetake;}await setDoc(doc(db,"attempts",activeAttempt),payload);studentAttempts.push({...payload,id:activeAttempt,startedAt:{seconds:Math.floor(startMs/1000)}});$("testStatus").textContent=submittedCount?`🔁 Retake #${attemptNumber}. Leaderboard-এর প্রথম result বদলাবে না।`:"🏆 First attempt—এই result leaderboard-এর জন্য eligible।";
   }
   $("testLoadMsg").textContent="";$("runner").classList.remove("hidden");$("resultBox").classList.add("hidden");$("testName").textContent=activeTest.title;renderTestQuestions();
   clearInterval(timerHandle);timerHandle=setInterval(tick,1000);tick();$("runner").scrollIntoView({behavior:"smooth"});
@@ -684,16 +697,18 @@ function tick(){
 }
 $("jumpUnanswered").onclick=()=>{if(!activeTest)return;const i=activeTest.questions.findIndex((_,idx)=>!Object.hasOwn(answers,"q"+idx));if(i<0)return showToast("সব question answered হয়েছে।");if(window.app21Question)window.app21Question(i);else $("question-"+i).scrollIntoView({behavior:"smooth",block:"start"});};
 $("testFullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await $("runner").requestFullscreen();else await document.exitFullscreen();}catch{showToast("এই browser full screen support করছে না।");}};
+window.addEventListener("online",()=>{if(activeAttempt&&!attemptSubmitted){if(Date.now()>=startMs+(Number(activeTest.durationMinutes)||30)*60000)finishTest(true);else queueAttemptSave();}});
 window.addEventListener("beforeunload",e=>{if(activeAttempt&&!attemptSubmitted){e.preventDefault();e.returnValue="";}});
 $("submitTest").onclick=()=>{if(attemptSubmitting||attemptSubmitted)return;const unanswered=(activeTest?.questions?.length||0)-Object.keys(answers).length,marked=markedForReview.size,msg=`Final submit করতে নিশ্চিত?${unanswered?`\n${unanswered}টি unanswered আছে।`:""}${marked?`\n${marked}টি review-marked আছে।`:""}`;if(confirm(msg))finishTest(false);};
 
 async function finishTest(auto){
- if(attemptSubmitting||attemptSubmitted||!activeAttempt)return;attemptSubmitting=true;clearTimeout(queueAttemptSave.timer);clearInterval(timerHandle);$("submitTest").disabled=true;$("testForm").querySelectorAll("input,button").forEach(x=>x.disabled=true);
+ if(attemptSubmitting||attemptSubmitted||!activeAttempt)return;saveExamDraft();attemptSubmitting=true;clearTimeout(queueAttemptSave.timer);clearInterval(timerHandle);$("submitTest").disabled=true;$("testForm").querySelectorAll("input,button").forEach(x=>x.disabled=true);
  try{
-  await updateDoc(doc(db,"attempts",activeAttempt),{answers,progress:Object.keys(answers).length,markedForReview:[...markedForReview],confidence:confidenceMap,answerTimeline,status:"submitted",submittedAt:serverTimestamp(),autoSubmitted:auto});attemptSubmitted=true;
+  if(!navigator.onLine)throw Error("Offline");
+  await updateDoc(doc(db,"attempts",activeAttempt),{answers,progress:Object.keys(answers).length,markedForReview:[...markedForReview],confidence:confidenceMap,answerTimeline,status:"submitted",submittedAt:serverTimestamp(),autoSubmitted:auto});attemptSubmitted=true;clearExamDraft();
   const local=studentAttempts.find(a=>a.id===activeAttempt);if(local){local.answers={...answers};local.progress=Object.keys(answers).length;local.markedForReview=[...markedForReview];local.confidence={...confidenceMap};local.answerTimeline=[...answerTimeline];local.status="submitted";local.submittedAt={seconds:Math.floor(Date.now()/1000)};}progressMine=studentAttempts.filter(a=>a.status==="submitted");renderTests();
  }
- catch(e){try{const current=activeAttempt&&await getDoc(doc(db,"attempts",activeAttempt));if(!current||!current.exists()){recoverDeletedAttempt("ℹ️ Teacher এই attempt reset/delete করেছেন। এখন নতুন করে test শুরু করা যাবে।");return;}}catch{}attemptSubmitting=false;$("submitTest").disabled=false;$("testForm").querySelectorAll("input,button").forEach(x=>x.disabled=false);$("testStatus").textContent="⚠️ Submit failed. Internet check করে আবার submit করো।";return;}
+ catch(e){try{const current=activeAttempt&&await getDoc(doc(db,"attempts",activeAttempt));if(!current||!current.exists()){recoverDeletedAttempt("ℹ️ Teacher এই attempt reset/delete করেছেন। এখন নতুন করে test শুরু করা যাবে।");return;}}catch{}attemptSubmitting=false;$("submitTest").disabled=false;const expired=Date.now()>=startMs+(Number(activeTest.durationMinutes)||30)*60000;$("testForm").querySelectorAll("input,button").forEach(x=>x.disabled=expired);$("testStatus").textContent="⚠️ Answers saved on this device. Reconnect and press Submit again.";if(!expired){timerHandle=setInterval(tick,1000);tick();}return;}
  $("testStatus").textContent="✅ Submitted. Teacher dashboard grading complete হলে result এখানে আসবে.";
  $("printPaperBtn").classList.remove("hidden");$("printPaperBtn").onclick=()=>printQuestionPaper(activeTest);
  const unsub=onSnapshot(doc(db,"attempts",activeAttempt),s=>{

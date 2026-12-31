@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"></head>
+<link rel="stylesheet" href="style.css?v=9.0-stable"><link rel="stylesheet" href="refresh.css?v=10"><link rel="stylesheet" href="finish.css?v=12.1"><link rel="stylesheet" href="vivid.css?v=13"><link rel="stylesheet" href="playful.css?v=14"><link rel="stylesheet" href="v30.css?v=30"></head>
 <body class="login-finish">
 <button id="themeBtn" class="theme-fab" type="button" title="Switch theme">🌙</button>
 <div class="wrap">
@@ -17,7 +17,7 @@
   <section class="card login-card"><div class="section-kicker">🔑 Student Access</div><h2>Welcome back</h2>
     <input id="lemail" aria-label="Login email" autocomplete="username" type="email" placeholder="Email">
     <input id="lpass" aria-label="Login password" autocomplete="current-password" type="password" placeholder="Password">
-    <button id="login">Enter Learning Hub</button><p id="lmsg" class="muted"></p>
+    <button id="login">Enter Learning Hub</button><button id="forgot" class="secondary" type="button">Forgot password?</button><p id="lmsg" class="muted"></p>
   </section>
   <section class="card login-card"><div class="section-kicker">✨ First Time Setup</div><h2>Create Student Account</h2>
     <p class="muted">Teacher আগে তোমার email allow করলে তবেই account তৈরি হবে।</p>
@@ -33,7 +33,7 @@
 <script type="module">
 try{const fx=await import("./effects.js");fx.mountHeroSparkle();fx.mountCardTilt();fx.mountButtonRipples();}catch(e){console.warn("Optional effects unavailable",e);}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,deleteUser,signOut} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,deleteUser,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 import {firebaseConfig,TEACHER_EMAIL} from "./config.js";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -48,11 +48,13 @@ $("themeBtn").onclick=()=>{
  applyThemeBtn();
 };
 
+if(new URLSearchParams(location.search).has("blocked"))$("lmsg").textContent="Your access is inactive. Please contact your teacher.";
+$("forgot").onclick=async()=>{const email=$("lemail").value.trim();if(!email)return $("lmsg").textContent="Enter your email first.";try{await sendPasswordResetEmail(auth,email);$("lmsg").textContent="If registered, check your inbox and spam for a reset link.";}catch(e){$("lmsg").textContent="Could not request reset. Check your email or try again.";}};
 $("login").onclick=async()=>{
  if($("login").disabled)return;$("login").disabled=true;$("login").textContent="Signing in…";
  try{
    const c=await signInWithEmailAndPassword(auth,$("lemail").value.trim(),$("lpass").value);
-   location.href=(c.user.email||"").toLowerCase()===TEACHER_EMAIL.toLowerCase()?"admin.html":"student.html";
+   location.href=(c.user.email||"").toLowerCase()===TEACHER_EMAIL.toLowerCase()?"admin.html":"student.html"+location.search;
  }catch(e){$("lmsg").textContent="Login failed: "+e.message;}finally{$("login").disabled=false;$("login").textContent="Enter Learning Hub";}
 };
 

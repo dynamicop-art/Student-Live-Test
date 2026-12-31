@@ -4,7 +4,14 @@ service cloud.firestore {
     function signedIn(){ return request.auth != null; }
     function isTeacher(){ return signedIn() && request.auth.token.email == "arpanalaps64@gmail.com"; }
     function myProfile(){ return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
-    function myClass(){ return myProfile().data.classId; }
+    function activeStudent(){
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && myProfile().data.role == 'student'
+        && myProfile().data.get('accessStatus','active') == 'active'
+        && exists(/databases/$(database)/documents/invites/$(request.auth.token.email))
+        && get(/databases/$(database)/documents/invites/$(request.auth.token.email)).data.active == true;
+    }
+    function myClass(){ return activeStudent() ? myProfile().data.classId : null; }
 
     match /invites/{email} {
       allow read: if isTeacher() || (signedIn() && request.auth.token.email == email);
@@ -42,25 +49,40 @@ service cloud.firestore {
               && request.resource.data.streak.count >= 0 && request.resource.data.streak.count < 100000);
       }
       allow update: if isTeacher() || (
-        signedIn() && uid == request.auth.uid
+        activeStudent() && uid == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatarData','bookmarks','streak'])
         && validAvatar() && validBookmarks() && validStreak()
       );
       allow delete: if isTeacher();
     }
 
+    match /labProgress/{uid} {
+      allow read: if isTeacher() || (activeStudent() && uid == request.auth.uid);
+      allow create, update: if activeStudent() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['completed','updatedAt'])
+        && request.resource.data.completed is map && request.resource.data.completed.size() <= 300
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isTeacher();
+    }
+    match /studentPreferences/{uid} {
+      allow read, delete: if isTeacher() || (activeStudent() && request.auth.uid == uid);
+      allow create, update: if activeStudent() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['settings'])
+        && request.resource.data.settings is map && request.resource.data.settings.size() <= 30;
+    }
+
     match /subjects/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass());
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
       allow write: if isTeacher();
     }
 
     match /notes/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass());
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
       allow write: if isTeacher();
     }
 
     match /tests/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass() && resource.data.published == true);
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass() && resource.data.published == true);
       allow write: if isTeacher();
     }
 
@@ -96,10 +118,13 @@ service cloud.firestore {
           && request.resource.data.attemptNumber < 100000
           && request.resource.data.isRetake is bool;
       }
-      allow create: if signedIn()
+      allow create: if activeStudent()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.classId == myClass()
         && (validLegacyAttemptCreate() || validMultiAttemptCreate())
+        && (!get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.get('singleAttempt',false) || validLegacyAttemptCreate())
+        && (get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.get('startAt',null) == null || request.time >= get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.startAt)
+        && (get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.get('closeAt',null) == null || request.time < get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.closeAt)
         && exists(/databases/$(database)/documents/tests/$(request.resource.data.testId))
         && get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.published == true
         && get(/databases/$(database)/documents/tests/$(request.resource.data.testId)).data.classId == myClass()
@@ -120,10 +145,10 @@ service cloud.firestore {
 
       // Full attempts (including saved answers) stay private.
       allow read: if isTeacher()
-        || (signedIn() && resource.data.uid == request.auth.uid);
+        || (activeStudent() && resource.data.uid == request.auth.uid);
 
       allow update: if isTeacher() || (
-        signedIn()
+        activeStudent()
         && resource.data.uid == request.auth.uid
         && resource.data.status == "in_progress"
         && (request.resource.data.status == "in_progress" || request.resource.data.status == "submitted")
@@ -160,7 +185,7 @@ service cloud.firestore {
 
     // Sanitized scores for class leaderboards; never contains answers or email.
     match /leaderboardEntries/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass());
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
       // v5.5: once a test is hidden for deletion, no admin tab/session can
       // recreate a leaderboard row while the linked attempts are being removed.
       allow create, update: if isTeacher()
@@ -171,20 +196,20 @@ service cloud.firestore {
     }
 
     match /announcements/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass());
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
       allow write: if isTeacher();
     }
 
     match /assignments/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass());
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
       allow write: if isTeacher();
     }
 
     // Doc id convention: {assignmentId}_{uid} so a student can only ever
     // create/update the completion record that matches their own uid.
     match /assignmentStatus/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.uid == request.auth.uid);
-      allow create, update: if signedIn()
+      allow read: if isTeacher() || (activeStudent() && resource.data.uid == request.auth.uid);
+      allow create, update: if activeStudent()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.classId == myClass()
         && id == (request.resource.data.assignmentId + '_' + request.auth.uid)
@@ -196,14 +221,14 @@ service cloud.firestore {
     }
 
     match /doubts/{id} {
-      allow create: if signedIn()
+      allow create: if activeStudent()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.classId == myClass()
         && request.resource.data.status == "open"
         && request.resource.data.question is string
         && request.resource.data.question.size() > 0
         && request.resource.data.question.size() < 3000;
-      allow read: if isTeacher() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow read: if isTeacher() || (activeStudent() && resource.data.uid == request.auth.uid);
       // Only the teacher may answer / change status.
       allow update: if isTeacher();
       allow delete: if isTeacher();
@@ -211,28 +236,28 @@ service cloud.firestore {
 
     // v12: opt-in public identity contains no email or private test data.
     match /classProfiles/{uid} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass());
-      allow create, update: if signedIn() && request.auth.uid == uid
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
+      allow create, update: if activeStudent() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['uid','classId','name','avatarData','updatedAt'])
         && request.resource.data.uid == uid && request.resource.data.classId == myClass()
         && request.resource.data.name == myProfile().data.name
         && request.resource.data.avatarData is string && request.resource.data.avatarData.size() < 30000
         && (request.resource.data.avatarData == '' || request.resource.data.avatarData.matches('^data:image/(jpeg|png|webp);base64,.*'))
         && request.resource.data.updatedAt == request.time;
-      allow delete: if isTeacher() || (signedIn() && request.auth.uid == uid);
+      allow delete: if isTeacher() || (activeStudent() && request.auth.uid == uid);
     }
     // Atomic message + cooldown write: one message per account per 3 seconds.
     match /chatLimits/{uid} {
-      allow create: if signedIn() && request.auth.uid == uid
+      allow create: if activeStudent() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['sentAt','messageId'])
         && request.resource.data.sentAt == request.time && request.resource.data.messageId is string;
-      allow update: if signedIn() && request.auth.uid == uid
+      allow update: if activeStudent() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['sentAt','messageId'])
         && request.resource.data.sentAt == request.time && request.resource.data.messageId is string
         && request.time >= resource.data.sentAt + duration.value(3, 's');
     }
     match /classChat/{classId} {
-      function member(){return isTeacher() || (signedIn() && myClass() == classId);}
+      function member(){return isTeacher() || (activeStudent() && myClass() == classId);}
       function canPost(){return isTeacher() || !exists(/databases/$(database)/documents/classChat/$(classId)/members/$(request.auth.uid))
         || get(/databases/$(database)/documents/classChat/$(classId)/members/$(request.auth.uid)).data.muted != true;}
       match /messages/{messageId} {
@@ -265,21 +290,77 @@ service cloud.firestore {
     }
 
     match /labVisibility/{classId} {
-      allow get: if isTeacher() || (signedIn() && classId == myClass());
+      allow get: if isTeacher() || (activeStudent() && classId == myClass());
       allow list: if isTeacher();
       allow create, update: if isTeacher() && request.resource.data.keys().hasOnly(['hidden']) && request.resource.data.hidden is bool;
       allow delete: if isTeacher();
     }
 
     match /mathLabs/{id} {
-      allow read: if isTeacher() || (signedIn() && resource.data.classId == myClass() && resource.data.published == true);
-      function validLab(){return request.resource.data.keys().hasOnly(['classId','title','html','published','createdAt'])
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass() && resource.data.published == true);
+      function validLab(){return request.resource.data.keys().hasOnly(['classId','title','html','published','createdAt','subject','chapter'])
         && request.resource.data.classId is string && request.resource.data.classId.size() > 0 && request.resource.data.classId.size() <= 200
         && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 100
         && request.resource.data.html is string && request.resource.data.html.size() > 0 && request.resource.data.html.size() <= 450000
-        && request.resource.data.published is bool && request.resource.data.createdAt is timestamp;}
+        && request.resource.data.published is bool && request.resource.data.createdAt is timestamp
+        && request.resource.data.get('subject','') is string && request.resource.data.get('subject','').size() <= 100
+        && request.resource.data.get('chapter','') is string && request.resource.data.get('chapter','').size() <= 150;}
       allow create: if isTeacher() && validLab() && request.resource.data.createdAt == request.time;
-      allow update: if isTeacher() && validLab() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['published']);
+      allow update: if isTeacher() && validLab() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['published','title','subject','chapter','html']);
+      allow delete: if isTeacher();
+    }
+
+    // V31: attendance rosters, teacher observations, question keys and fees are private.
+    match /v31Sessions/{id} { allow read, write: if isTeacher(); }
+    match /v31Bank/{id} { allow read, write: if isTeacher(); }
+    match /v31Archive/{id} { allow read, write: if isTeacher(); }
+    match /v31Fees/{id} { allow read, write: if isTeacher(); }
+    match /v31Observations/{id} { allow read, write: if isTeacher(); }
+
+    // Published classroom content contains no attendance roster or fee records.
+    match /v31Calendar/{id} {
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
+      allow write: if isTeacher();
+    }
+    match /v31Diary/{id} {
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
+      allow write: if isTeacher();
+    }
+    match /v31Syllabus/{id} {
+      allow read: if isTeacher() || (activeStudent() && resource.data.classId == myClass());
+      allow write: if isTeacher();
+    }
+    // Private reports/marks follow the student UID, including after class promotion.
+    match /v31Reports/{id} {
+      allow read: if isTeacher() || (activeStudent() && resource.data.uid == request.auth.uid);
+      allow write: if isTeacher();
+    }
+    match /v31Marks/{id} {
+      allow read: if isTeacher() || (activeStudent() && resource.data.uid == request.auth.uid);
+      allow write: if isTeacher();
+    }
+    match /v31Homework/{id} {
+      function validSubmission() {
+        return activeStudent()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.classId == myClass()
+          && request.resource.data.assignmentId is string
+          && id == request.resource.data.assignmentId + '_' + request.auth.uid
+          && exists(/databases/$(database)/documents/assignments/$(request.resource.data.assignmentId))
+          && get(/databases/$(database)/documents/assignments/$(request.resource.data.assignmentId)).data.classId == myClass()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 8000
+          && request.resource.data.status == 'submitted'
+          && request.resource.data.submittedAt == request.time;
+      }
+      allow read: if isTeacher() || (activeStudent() && resource.data.uid == request.auth.uid);
+      allow create: if isTeacher() || (validSubmission()
+        && request.resource.data.keys().hasOnly(['uid','email','classId','assignmentId','text','status','submittedAt']));
+      allow update: if isTeacher() || (validSubmission()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text','status','submittedAt']));
       allow delete: if isTeacher();
     }
 

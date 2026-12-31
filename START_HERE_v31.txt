@@ -1,0 +1,110 @@
+ARPAN LEARNING SUITE — V31 COMPLETE TEACHING ASSISTANT
+Strict Free Mode • existing GitHub Pages + Firebase project
+
+DEPLOYMENT (do not start a new Firebase project)
+1. Back up your current GitHub repository and current Firestore Rules.
+2. Extract this ZIP. Upload the CONTENTS directly into the existing GitHub Pages
+   repository, overwriting matching files. Do not upload the ZIP itself or nest
+   all files inside a v31 folder.
+3. Firebase Console > Firestore Database > Rules. Compare your current rules
+   against the included firestore.rules; merge any custom changes made after
+   v30, then publish. V31 adds separate v31* collections and retains V30 rules.
+   Keep your current Firebase project/config and teacher account.
+4. Wait for GitHub Pages deployment. Reload or close/reopen old tabs. The service
+   worker cache now uses V31. If needed use incognito to verify fresh files.
+5. Test using Teacher and a separate test Student first. Existing content will
+   remain in the same Firebase collections. New features create v31* documents
+   only when you use them; student promotion also updates existing access.
+
+WHERE TO OPEN
+Teacher: admin.html > Dashboard/More > Coaching Studio (coaching.html).
+Student: student.html > top My Class shortcut or More > My Class
+(my-learning.html). Existing five-tab portal, Labs, Exams, Notes, Teacher
+management, Personalization and WhatsApp features remain available.
+
+TEACHER WORKFLOW
+Home: today's class sessions, current student count, homework needing correction,
+open doubts, and quick links back to Teacher Admin.
+
+Classes > Attendance: choose batch, date and slot; click Load session. Each batch,
+date and slot is one record. Same date can have multiple slots. Mark Present, Late,
+Absent, Leave or Not marked; save. Use "Add missing active students" if enrollment
+has changed for an existing session. Existing roster snapshots are retained.
+Scheduled, cancelled and holiday sessions are not included as absences. Scheduled
+future sessions are not counted; only held sessions are counted.
+Classes > Calendar: opens a selected session in the editor; sanitized calendar
+entries are visible only to the relevant student class. No attendance rosters
+are shared. Dates are local Indian calendar dates (Asia/Kolkata).
+Classes > Diary: publish covered topics, homework/catch-up and next class.
+Classes > Syllabus: add chapter topics one per line; mark taught/revised/assessed.
+
+Reports > Monthly: select class, month and student and refresh. Attendance %
+= (present + late)/(present + late + absent). Approved leave and unmarked entries
+are shown separately, not penalized or treated as absent. No denominator = N/A.
+Attendance uses saved roster snapshots, not current enrollment.
+Online average is across graded official first submitted attempts in that month
+for that batch; offline average is a separate mean of recorded exam percentages.
+Homework counts batch assignments due in that month (or creation month when there
+is no due date) marked done no later than month end. This may include assignments
+from before a late-joining student's enrollment; review manually if needed.
+Input teacher remarks, Save report to the student's private account, or print /
+Save as PDF using the browser. Report is a saved snapshot, not live; refresh and
+save again after correcting attendance/marks. Reports made before month's end
+are partial. A month-end reminder appears on Teacher Home near month end.
+Use approved parent contact saved in V30 Student Manager or enter phone number.
+Share on WhatsApp opens a PRE-FILLED chat; teacher must review recipient and press
+Send, then explicitly Mark sent. This does not confirm actual delivery. Next
+unsent advances to another student. No paid API, background scheduler, or
+automatic WhatsApp dispatch. Parent numbers and fee data are not in student reports.
+
+Reports > Student record: select student to see own monthly results, old class
+history and teacher-only observations; save note privately.
+Reports > Offline marks: enter student, date, subject, exam, marks and feedback;
+correct/remove entries if needed. Registered student sees their own marks.
+Unregistered invitees can be included in attendance and reports, but student-view
+reports/marks need UID linkage (edit/save again after account registration).
+Work > Correction: read submitted text, optional marks, feedback, return correction.
+Work > Question bank: teacher-only MCQ or written questions, filter/select for
+browser print/Save as PDF. Answer key inclusion defaults OFF. Student can submit
+TEXT answers in My Class; photo/file/voice submissions are not part of V31.
+More > Promotion / archive: move a student individually to a new class or archive.
+Old attendance, marks and reports retain their original class. Archive revokes
+portal access (not Auth deletion); restore access through V30 Student Manager.
+More > Private fees: optional private INR monthly due/paid ledger. No payments,
+billing service or student-visible fees.
+More > Backup: export v31 data to private JSON. Optionally export legacy top-level
+V30 collections; these are read-only backup exports. Restore creates only missing
+V31 docs, never overwrites existing docs. Restore is limited to 1500 V31 records
+and 20 MB JSON per import. Auth accounts/passwords and nested chat logs are excluded.
+Never upload the private backup JSON to public GitHub. Keep it securely offline.
+
+STUDENT
+My Class > Home: pending homework, available/resumable exams, Labs, Revision,
+last seven days of class diary (catch-up).
+Classes: date/subject filter, class diary, next targets, syllabus progress.
+Homework: privately submit text and see teacher feedback; resubmit if needed.
+Reports: own saved attendance reports and offline marks, print or text download.
+Calendar: published class schedule and holidays.
+New student page follows V30 custom appearance settings on the same account.
+Core V30 functionality remains unchanged apart from entry links/cache update.
+
+STRICT FREE MODE
+No Blaze billing, paid API or privileged Admin SDK is added. Requires available
+Firebase Spark quotas and internet for authenticated reads/writes. Large backups,
+many students or heavy usage can hit quota; no unlimited-free promise. Existing
+V30 password reset email and archive/block system stay; no direct Auth password
+change or Auth user deletion from a static website.
+
+TEST SCOPE
+- Node JS syntax checks on all root scripts and HTML scripts.
+- ZIP integrity and every service worker CORE asset checked.
+- Chromium 390x844 local mock-Firebase test: attendance saved, holiday excluded,
+  private calendar roster not present, monthly report calculated and saved, marks,
+  diary, syllabus, homework correction/resubmission, question bank, fee ledger,
+  JSON backup export and missing-record restore, promotion, student report view.
+- V30 regression smoke: custom theme variable, lab category/open/completion, exam
+  start/local answer autosave, Teacher Student Manager screen.
+- No real Firebase authentication, Firestore rules emulator/production deploy,
+  email/WhatsApp delivery, physical printing, second-device sync, or real
+  student data used. Test Firestore rules in your project before broad rollout.
+  Existing business rules for timed home test grading are unchanged.

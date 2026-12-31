@@ -1,0 +1,66 @@
+ARPAN LEARNING SUITE — V30 HOME STUDY / STRICT FREE MODE
+
+Installation (existing Firebase project; no Blaze billing or Admin SDK required):
+1. Back up the current GitHub repository and existing Firestore Rules.
+2. Extract this ZIP and upload its CONTENTS (not the containing folder) to the
+   existing GitHub Pages repository, replacing files with matching names.
+3. Firebase Console > Firestore Database > Rules: compare and merge any custom
+   rules you created after v29. Publish the supplied firestore.rules.
+   Do not change Auth settings, delete collections, or create a new Firebase project.
+4. Wait for GitHub Pages deployment. Reload the site; if necessary close old
+   tabs and clear site cache or use an incognito window. V30 cache version is new.
+5. Verify with a teacher and a test student account before notifying all students.
+
+TEACHER
+Admin > Students > Manage: search/filter, edit name/class, block/restore, archive,
+save consented WhatsApp contact, send a password reset email. Archived students'
+Firebase Authentication accounts and historical results are retained. This is
+intentional. Account deletion or direct password changes require a trusted backend
+and are not offered in Strict Free Mode. Auth password reset emails use Firebase.
+An active invitation is required for each existing student to access the portal:
+if a legitimate existing account lacks an invitation, add/restore it first.
+
+Tests > Create / Import: optional opening time and last-start deadline,
+one attempt or retakes. Time is interpreted in the teacher device's local timezone;
+publish with your correct clock. An exam started before the closing time gets its
+full test duration. Extend the deadline from Test Library. New single-attempt exams
+use a stable per-user ID. Existing published exams retain their existing behavior.
+Answers are saved locally during a connection interruption; final submission needs
+internet. Do not clear browser data during the exam. This is a home practice exam,
+not a tamper-proof proctoring system. Teacher admin must be online for grading,
+as in earlier versions. Check deadline, reconnect and grade from real test accounts.
+
+Lab Manager: select class, subject, chapter, title and one standalone HTML or ZIP
+containing only root index.html (max 450 KB expanded). External resources are
+blocked in the lab sandbox. Existing labs remain visible under inferred subject /
+Uncategorized until teacher edits the metadata. Built-in class labs can be hidden.
+Teacher can edit title, category, chapter, replace HTML, preview, publish/hide/delete.
+Students mark experiments done themselves; these are not verified game scores.
+Teacher sees the self-marked completion count.
+
+WhatsApp: use Share buttons after publishing notices/homework and on exam library
+cards or student profile. WhatsApp opens with prefilled message; choose recipient
+or group and press Send. There is NO automatic WhatsApp dispatch or paid API.
+Links target the appropriate student portal tab; access always requires login.
+Only save numbers with parent/student permission.
+
+STUDENT
+Home: shortcuts to pending homework, available exams, last lab, weak topics.
+More > Appearance: preset themes and custom color per area, tint, radius, font,
+reduced motion; Pick area on screen mode selects the type of element; save to account
+for cross-device settings. Widget visibility and reorder controls for home shortcuts.
+Lab: subject/chapter/search, one experiment card at a time, swipe or Previous/Next,
+continue last lab, self-mark completion, personal observation notebook export.
+Existing Notes, Exams, Revision, Homework, Doubt text, Progress, Favorites, Exam
+Replay, study timer, calendar, and Teacher grading retained from v29.
+
+TESTING
+JS syntax checks, ZIP integrity and local Chromium (390x844) smoke test with mocked
+Firebase verified Student page, custom color variable, class lab filtering/opening,
+self-mark complete, test start/local answer draft, Teacher student-manager controls.
+No real Firebase authentication, rules deployment/emulator, actual email delivery,
+WhatsApp send or cross-device sync was tested. Use a test account first.
+Lab progress and appearance sync need the supplied updated Firestore Rules.
+No automatic proctoring, automatic WhatsApp, parent portal, voice/photo doubt replies,
+full offline authentication, or universal game scores are provided in this release.
+No data migration is necessary for existing labs or published tests.
